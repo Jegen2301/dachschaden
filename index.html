@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dachschaden">
+<meta name="theme-color" content="#13233f">
+<title>Dachschaden – Schadensverortung Flachdach</title>
+<link rel="icon" href="data:,">
+<link rel="apple-touch-icon" id="touch-icon" href="data:,">
+<style>
+:root{--ink:#0f172a;--ink2:#526070;--bg:#eef1f4;--card:#fff;--line:#d3dae2;--brand:#13233f;--acc:#ea580c;--acc2:#b8430a;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--blue:#1d4ed8;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#topbar{background:var(--brand);color:#fff;padding:calc(var(--sat) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+#topbar .logo{width:32px;height:32px;border-radius:9px;background:var(--acc);display:grid;place-items:center;font-weight:900;font-size:16px;flex:0 0 auto}
+#topbar .title{flex:1;min-width:0}
+#topbar .title b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+#topbar .title small{display:block;opacity:.72;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:650;cursor:pointer}
+#main{flex:1 1 auto;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+.pad{padding:14px;max-width:760px;margin:0 auto}
+#tabbar{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:var(--sab);flex:0 0 auto}
+#tabbar button{flex:1;border:0;background:none;padding:7px 2px 9px;font-size:11.5px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:650;cursor:pointer}
+#tabbar button .ic{font-size:21px;line-height:1.15}
+#tabbar button.on{color:var(--acc2)}
+#tabbar button[disabled]{opacity:.35}
+h2{font-size:18px;margin:18px 0 8px}
+h3{font-size:13px;margin:18px 0 8px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;align-items:center}.gap{gap:8px}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.btn{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:650;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.2}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.dark{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.danger{color:var(--bad);border-color:#efc4c4}
+.btn.big{min-height:58px;font-size:17px;flex:1}
+.btn.full{width:100%}
+.btn.sm{min-height:36px;padding:5px 10px;font-size:14px;border-radius:10px}
+.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.4;pointer-events:none}
+.icon-btn{border:0;background:none;font-size:20px;padding:6px 10px;cursor:pointer}
+.bigbtn{width:100%;min-height:132px;border-radius:24px;border:0;background:var(--acc);color:#fff;font-size:30px;font-weight:800;box-shadow:0 6px 0 var(--acc2);margin:8px 0 16px;cursor:pointer}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acc2)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;min-width:0}
+.stat .lbl{display:block;font-size:10.5px;color:var(--ink2);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.stat .val{display:block;font-size:16px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--ink2)}
+.meter{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.meter .bar{height:8px;border-radius:5px;background:#e5e9ee;margin-top:7px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.banner{border-radius:16px;padding:12px 14px;margin:10px 0;background:#fff4d6;border:2px solid #f2b705;font-weight:600}
+.banner.first{background:#e6efff;border-color:var(--blue)}
+.banner .row{margin-top:9px}
+.hidden{display:none!important}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;min-height:20px}
+.thumb{position:relative;flex:0 0 auto;width:84px;height:84px;border-radius:12px;overflow:hidden;background:#cfd6de;border:0;padding:0;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .no{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:800;border-radius:7px;padding:1px 6px}
+.thumb .dot{position:absolute;right:5px;top:5px;width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.list-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin:8px 0;cursor:pointer}
+.list-row .thumb{width:72px;height:72px}
+.list-row .info{flex:1;min-width:0}
+.list-row .t1{font-weight:750}.list-row .t2{font-size:13px;color:var(--ink2)}
+.list-row .t3{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;background:#e8ecf1;color:var(--ink2);margin:2px 4px 0 0}
+.badge.blue{background:#dbe6ff;color:var(--blue)}.badge.red{background:#fde2e2;color:var(--bad)}.badge.green{background:#dcf3e3;color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.chip{border:2px solid var(--c,#999);background:#fff;color:var(--ink);border-radius:20px;padding:6px 10px;font-weight:650;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--c,#333);color:#fff}
+label.f{display:block;margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--ink2)}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:16px}
+textarea{resize:vertical;min-height:84px}
+.check{display:flex;gap:10px;align-items:center;margin:9px 0;font-weight:600}
+.check input{width:22px;height:22px;flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.seg{display:inline-flex;background:#e3e8ee;border-radius:12px;padding:3px;flex:0 0 auto}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg button[disabled]{opacity:.4}
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(10,18,32,.45);opacity:0;transition:opacity .2s}
+.sheet{position:relative;background:var(--bg);width:100%;max-width:680px;max-height:94vh;max-height:94dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;padding-bottom:var(--sab)}
+.sheet-wrap.open .sheet{transform:none}.sheet-wrap.open .sheet-backdrop{opacity:1}
+.sheet.full{max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0}
+.sheet-head{display:flex;align-items:center;padding:12px 8px 6px 16px;flex:0 0 auto}
+.sheet.full .sheet-head{padding-top:calc(var(--sat) + 10px);background:#fff;border-bottom:1px solid var(--line)}
+.sheet-title{flex:1;font-weight:800;font-size:17px}
+.sheet-body{overflow:auto;padding:4px 16px 18px;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.sheet.full .sheet-body{padding:0;display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:720px){.sheet-wrap{align-items:center}.sheet{border-radius:22px}.sheet.full{border-radius:0}}
+.ph-img{background:#111;border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:zoom-in}
+.ph-img img{width:100%;max-height:32vh;object-fit:contain;display:block}
+.meta{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.audios .au{display:flex;align-items:center;gap:8px;margin:6px 0}
+.audios audio{flex:1;height:40px;min-width:0}
+#toast{position:fixed;left:50%;bottom:calc(86px + var(--sab));transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:95;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.planview{position:absolute;inset:0;display:flex;flex-direction:column}
+.plan-toolbar{display:flex;gap:6px;align-items:center;padding:8px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;flex:0 0 auto}
+.plan-toolbar .btn{flex:0 0 auto;white-space:nowrap}
+.canvas-wrap{position:relative;flex:1 1 auto;min-height:0;background:#d9dee5;overflow:hidden}
+.canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.georef-badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:10px;padding:5px 9px;font-size:12.5px;font-weight:650;max-width:calc(100% - 70px)}
+.zoom-btns{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom-btns button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.mode-panel{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:16px;padding:8px 12px 10px;box-shadow:0 6px 24px rgba(0,0,0,.22);max-height:40%;overflow:auto}
+.mode-panel .chips{margin:6px 0 8px}
+.mode-panel .mp-title{font-weight:800}
+.empty-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.96);border-radius:16px;padding:16px;width:min(330px,86%);text-align:center;font-size:14.5px}
+.ppchip{border:2px solid var(--blue);border-radius:10px;background:#fff;padding:5px 10px;font-weight:750;color:var(--blue);cursor:pointer}
+.ppchip.done{background:var(--blue);color:#fff}.ppchip.sel{outline:3px solid #f2b705;outline-offset:1px}
+.linkview{flex:1;display:flex;flex-direction:column;min-height:0}
+.linkpanes{flex:1;display:flex;flex-direction:column;min-height:0;gap:3px;background:#8a96a3}
+.linkpane{position:relative;flex:1;min-height:0;background:#d9dee5}
+.linkpane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.linkpane .lbl{position:absolute;left:8px;top:8px;background:rgba(15,23,42,.82);color:#fff;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:8px;pointer-events:none}
+.linkbar{padding:8px 10px calc(8px + var(--sab));background:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linkbar .info{flex:1 1 100%;font-size:13.5px;font-weight:600}
+.linkbar select{width:auto}
+@media (min-width:900px){.linkpanes{flex-direction:row}}
+.ring{width:190px;height:190px;margin:12px auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;font-weight:900}
+.steps{display:flex;gap:6px;margin:2px 0 12px}
+.steps span{flex:1;height:5px;border-radius:3px;background:#d3dae2}.steps span.on{background:var(--acc)}
+.dlg-msg{font-size:16px;margin:4px 0 16px}
+table.res{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.res td,table.res th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.fullimg{position:fixed;inset:0;background:#000;z-index:90;display:flex;align-items:center;justify-content:center}
+.fullimg img{max-width:100%;max-height:100%;object-fit:contain}
+.fullimg button{position:absolute;right:12px;top:calc(var(--sat) + 12px);background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:22px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.help ol{padding-left:20px;margin:8px 0 0}.help li{margin:5px 0}.small{font-size:13px}
+details summary{cursor:pointer}
+.result{background:#e9f7ee;border:1.5px solid #9fd9b3;border-radius:14px;padding:12px;margin:10px 0}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo">D</div>
+    <div class="title"><b>Dachschaden</b><small>Schadensverortung Flachdach</small></div>
+    <button class="tb-btn" id="tb-projects">Projekte</button>
+  </header>
+  <main id="main"></main>
+  <nav id="tabbar">
+    <button data-v="walk"><span class="ic">📷</span>Begehung</button>
+    <button data-v="plan"><span class="ic">🗺️</span>Plan</button>
+    <button data-v="list"><span class="ic">☰</span>Liste</button>
+    <button data-v="export"><span class="ic">⇪</span>Export</button>
+  </nav>
+</div>
+<div id="sheet-root"></div>
+<div id="toast"></div>
+<input type="file" id="cam-input" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="file-input" style="display:none">
+<script>
+'use strict';
+/* ===================== Hilfsfunktionen ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pad = (n, l = 2) => String(n).padStart(l, '0');
+const fmtTime = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const fmtDate = t => { const d = new Date(t); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); };
+const fmtDT = t => fmtDate(t) + ' ' + fmtTime(t);
+const fmtNum = (v, d = 0) => Number(v).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+function fmtDur(ms) { const s = Math.max(0, Math.round(ms / 1000)); const m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + pad(m % 60) + ' min' : m + ':' + pad(s % 60) + ' min'; }
+const DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
+const dirName = h => DIRS[Math.round((((h % 360) + 360) % 360) / 45) % 8];
+const isCoarse = () => matchMedia('(pointer:coarse)').matches;
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const safeName = s => String(s || 'Projekt').replace(/[^\wäöüÄÖÜß\- ]+/g, '').trim().replace(/\s+/g, '_').slice(0, 60) || 'Projekt';
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+function bbox(pts) { const b = { minx: Infinity, miny: Infinity, maxx: -Infinity, maxy: -Infinity }; for (const p of pts) { if (!p) continue; b.minx = Math.min(b.minx, p.x); b.miny = Math.min(b.miny, p.y); b.maxx = Math.max(b.maxx, p.x); b.maxy = Math.max(b.maxy, p.y); } return isFinite(b.minx) ? b : null; }
+const padB = (b, m) => ({ minx: b.minx - m, miny: b.miny - m, maxx: b.maxx + m, maxy: b.maxy + m });
+
+/* ---------- Sheets (Dialoge von unten) ---------- */
+const Sheet = {
+  stack: [],
+  open(html, opts = {}) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sheet-wrap';
+    wrap.innerHTML = `<div class="sheet-backdrop"></div><div class="sheet ${opts.cls || ''}"><div class="sheet-head"><div class="sheet-title">${opts.title || ''}</div><button class="icon-btn sheet-close" aria-label="Schließen">✕</button></div><div class="sheet-body"></div></div>`;
+    wrap.querySelector('.sheet-body').innerHTML = html;
+    $('#sheet-root').appendChild(wrap);
+    wrap._cleanups = [];
+    wrap._onclose = opts.onclose;
+    wrap.querySelector('.sheet-close').onclick = () => Sheet.close(wrap);
+    if (!opts.modal) wrap.querySelector('.sheet-backdrop').onclick = () => Sheet.close(wrap);
+    this.stack.push(wrap);
+    requestAnimationFrame(() => wrap.classList.add('open'));
+    return wrap;
+  },
+  close(wrap) {
+    wrap = wrap || this.stack[this.stack.length - 1];
+    if (!wrap || wrap._closed) return;
+    wrap._closed = true;
+    this.stack = this.stack.filter(w => w !== wrap);
+    wrap._cleanups.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    if (wrap._onclose) try { wrap._onclose(); } catch (e) { console.error(e); }
+    wrap.classList.remove('open');
+    setTimeout(() => wrap.remove(), 240);
+  },
+  closeAll() { [...this.stack].forEach(w => this.close(w)); }
+};
+function confirmDlg(msg, okLabel = 'OK', danger = false) {
+  return new Promise(res => {
+    const w = Sheet.open(`<p class="dlg-msg">${esc(msg)}</p><div class="row gap"><button class="btn big" data-a="no">Abbrechen</button><button class="btn big ${danger ? 'danger' : 'primary'}" data-a="yes">${esc(okLabel)}</button></div>`, { title: 'Bitte bestätigen', onclose: () => res(false) });
+    w.querySelector('[data-a=no]').onclick = () => Sheet.close(w);
+    w.querySelector('[data-a=yes]').onclick = () => { res(true); Sheet.close(w); };
+  });
+}
+function promptDlg(title, value = '', type = 'text') {
+  return new Promise(res => {
+    const w = Sheet.open(`<input type="${type}" id="pd-in" value="${esc(value)}"><div style="height:12px"></div><button class="btn primary big full" id="pd-ok">OK</button>`, { title, onclose: () => res(null) });
+    const i = w.querySelector('#pd-in');
+    setTimeout(() => i.focus(), 250);
+    const ok = () => { res(i.value); Sheet.close(w); };
+    w.querySelector('#pd-ok').onclick = ok;
+    i.onkeydown = e => { if (e.key === 'Enter') ok(); };
+  });
+}
+async function showFullImage(blobId) {
+  const b = await DB.getBlob(blobId); if (!b) return;
+  const u = URL.createObjectURL(b);
+  const d = document.createElement('div');
+  d.className = 'fullimg';
+  d.innerHTML = `<img src="${u}" alt=""><button aria-label="Schließen">✕</button>`;
+  d.onclick = () => { URL.revokeObjectURL(u); d.remove(); };
+  document.body.appendChild(d);
+}
+async function saveFile(blob, name) {
+  const file = new File([blob], name, { type: blob.type });
+  if (isCoarse() && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; }
+    catch (e) { if (e.name === 'AbortError') return; console.warn(e); }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+}
+function pickFiles(accept, multiple = false) {
+  return new Promise(res => {
+    const i = $('#file-input');
+    i.accept = accept; i.multiple = multiple; i.value = '';
+    i.onchange = () => res([...i.files]);
+    i.click();
+  });
+}
+/* Vorschaubilder als Object-URL zwischenspeichern */
+const ThumbCache = new Map();
+async function thumbURL(key) {
+  if (ThumbCache.has(key)) return ThumbCache.get(key);
+  const b = await DB.getBlob(key); if (!b) return null;
+  const u = URL.createObjectURL(b); ThumbCache.set(key, u); return u;
+}
+function clearThumbCache() { ThumbCache.forEach(u => URL.revokeObjectURL(u)); ThumbCache.clear(); }
+async function fillThumbs(root) { for (const im of $$('img[data-th]', root)) { const u = await thumbURL(im.dataset.th); if (u) im.src = u; } }
+
+/* ===================== IndexedDB ===================== */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('dachschaden', 1);
+      r.onupgradeneeded = () => {
+        const d = r.result;
+        d.createObjectStore('projects', { keyPath: 'id' });
+        for (const s of ['photos', 'pps', 'drones']) d.createObjectStore(s, { keyPath: 'id' }).createIndex('pid', 'pid');
+        d.createObjectStore('tracks', { keyPath: 'id' });
+        d.createObjectStore('blobs');
+      };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  _req(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  _os(store, mode = 'readonly') { return this.db.transaction(store, mode).objectStore(store); },
+  put(store, obj) { return this._req(this._os(store, 'readwrite').put(JSON.parse(JSON.stringify(obj)))); },
+  get(store, id) { return this._req(this._os(store).get(id)); },
+  del(store, id) { return this._req(this._os(store, 'readwrite').delete(id)); },
+  all(store) { return this._req(this._os(store).getAll()); },
+  byPid(store, pid) { return this._req(this._os(store).index('pid').getAll(pid)); },
+  putBlob(id, blob) { return this._req(this._os('blobs', 'readwrite').put(blob, id)); },
+  getBlob(id) { return this._req(this._os('blobs').get(id)); },
+  delBlob(id) { return this._req(this._os('blobs', 'readwrite').delete(id)); },
+};
+
+/* ===================== Geometrie / Transformationen ===================== */
+const R_EARTH = 6378137, DEG = Math.PI / 180;
+/* Lokale Ebene (Skizzen-Koordinaten): x = Ost [m], y = -Nord [m] (y nach unten wie Bildkoordinaten) */
+function toLocal(lat, lon, o) { return { x: (lon - o.lon) * DEG * R_EARTH * Math.cos(o.lat * DEG), y: -(lat - o.lat) * DEG * R_EARTH }; }
+
+function solveLinear(A, b) {
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const f = M[r][c] / M[c][c];
+      if (f) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+    }
+  }
+  return M.map((r, i) => r[n] / r[i]);
+}
+function lsq(rows, rhs) {
+  const n = rows[0].length, N = Array.from({ length: n }, () => Array(n).fill(0)), v = Array(n).fill(0);
+  rows.forEach((r, i) => { for (let a = 0; a < n; a++) { v[a] += r[a] * rhs[i]; for (let b = 0; b < n; b++) N[a][b] += r[a] * r[b]; } });
+  return solveLinear(N, v);
+}
+function hApply(H, p) { const w = H[6] * p.x + H[7] * p.y + H[8]; return { x: (H[0] * p.x + H[1] * p.y + H[2]) / w, y: (H[3] * p.x + H[4] * p.y + H[5]) / w }; }
+function hMul(A, B) { const C = Array(9).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) C[i * 3 + j] += A[i * 3 + k] * B[k * 3 + j]; return C; }
+function hInv(m) {
+  const [a, b, c, d, e, f, g, h, i] = m;
+  const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
+  if (Math.abs(det) < 1e-15) return null;
+  return [A / det, -(b * i - c * h) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, -(a * f - c * d) / det, C / det, -(a * h - b * g) / det, (a * e - b * d) / det];
+}
+const H_ID = () => [1, 0, 0, 0, 1, 0, 0, 0, 1];
+/* Helmert / Ähnlichkeit: x' = a x - b y + c ; y' = b x + a y + d */
+function fitSimilarity(src, dst) {
+  const rows = [], rhs = [];
+  src.forEach((s, i) => { rows.push([s.x, -s.y, 1, 0]); rhs.push(dst[i].x); rows.push([s.y, s.x, 0, 1]); rhs.push(dst[i].y); });
+  const p = lsq(rows, rhs); if (!p) return null;
+  const [a, b, c, d] = p; return [a, -b, c, b, a, d, 0, 0, 1];
+}
+function fitAffine(src, dst) {
+  const rows = [], rhs = [];
+  src.forEach((s, i) => { rows.push([s.x, s.y, 1, 0, 0, 0]); rhs.push(dst[i].x); rows.push([0, 0, 0, s.x, s.y, 1]); rhs.push(dst[i].y); });
+  const p = lsq(rows, rhs); if (!p) return null;
+  return [p[0], p[1], p[2], p[3], p[4], p[5], 0, 0, 1];
+}
+function normT(pts) {
+  const n = pts.length, cx = pts.reduce((s, p) => s + p.x, 0) / n, cy = pts.reduce((s, p) => s + p.y, 0) / n;
+  const d = pts.reduce((s, p) => s + Math.hypot(p.x - cx, p.y - cy), 0) / n || 1, k = Math.SQRT2 / d;
+  return [k, 0, -k * cx, 0, k, -k * cy, 0, 0, 1];
+}
+function fitHomography(src, dst) {
+  const Ts = normT(src), Td = normT(dst), s = src.map(p => hApply(Ts, p)), d = dst.map(p => hApply(Td, p));
+  const rows = [], rhs = [];
+  s.forEach((p, i) => { const q = d[i]; rows.push([p.x, p.y, 1, 0, 0, 0, -p.x * q.x, -p.y * q.x]); rhs.push(q.x); rows.push([0, 0, 0, p.x, p.y, 1, -p.x * q.y, -p.y * q.y]); rhs.push(q.y); });
+  const h8 = lsq(rows, rhs); if (!h8) return null;
+  const TdI = hInv(Td); if (!TdI) return null;
+  const H = hMul(TdI, hMul([...h8, 1], Ts));
+  return H.map(v => v / H[8]);
+}
+/* Wählt die Transformation nach Punktanzahl: 2 Ähnlichkeit, 3 affin, ab 4 projektiv */
+function fitTransform(src, dst, type = 'auto', w = 0, h = 0) {
+  const n = src.length; let H = null, label = '';
+  const want = type === 'auto' ? (n >= 4 ? 'hom' : n === 3 ? 'aff' : 'sim') : type;
+  if (want === 'hom' && n >= 4) {
+    H = fitHomography(src, dst); label = 'projektiv';
+    if (H && type === 'auto' && !(Math.abs(H[6]) * w + Math.abs(H[7]) * h < 0.3)) H = null;
+  }
+  if (!H && (want === 'aff' || want === 'hom') && n >= 3) { H = fitAffine(src, dst); label = 'affin'; }
+  if (!H && n >= 2) { H = fitSimilarity(src, dst); label = 'Ähnlichkeit'; }
+  if (!H) return null;
+  const rms = Math.sqrt(src.reduce((s, p, i) => { const q = hApply(H, p); return s + (q.x - dst[i].x) ** 2 + (q.y - dst[i].y) ** 2; }, 0) / n);
+  return { H, label, rms };
+}
+/* Bild mit Homographie zeichnen (affin direkt, projektiv über Dreiecksnetz) */
+function drawTri(ctx, img, s, d) {
+  const [p0, p1, p2] = s, [q0, q1, q2] = d;
+  const den = (p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y);
+  if (Math.abs(den) < 1e-9) return;
+  const a = ((q1.x - q0.x) * (p2.y - p0.y) - (q2.x - q0.x) * (p1.y - p0.y)) / den;
+  const c = ((q2.x - q0.x) * (p1.x - p0.x) - (q1.x - q0.x) * (p2.x - p0.x)) / den;
+  const b = ((q1.y - q0.y) * (p2.y - p0.y) - (q2.y - q0.y) * (p1.y - p0.y)) / den;
+  const dd = ((q2.y - q0.y) * (p1.x - p0.x) - (q1.y - q0.y) * (p2.x - p0.x)) / den;
+  const e = q0.x - a * p0.x - c * p0.y, f = q0.y - b * p0.x - dd * p0.y;
+  const cx = (q0.x + q1.x + q2.x) / 3, cy = (q0.y + q1.y + q2.y) / 3;
+  ctx.save(); ctx.beginPath();
+  d.forEach((q, i) => { const L = Math.hypot(q.x - cx, q.y - cy) || 1, x = q.x + (q.x - cx) / L * 0.9, y = q.y + (q.y - cy) / L * 0.9; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.closePath(); ctx.clip();
+  ctx.transform(a, b, c, dd, e, f);
+  const W = img.width, Hh = img.height;
+  const sx = clamp(Math.floor(Math.min(p0.x, p1.x, p2.x)) - 2, 0, W), sy = clamp(Math.floor(Math.min(p0.y, p1.y, p2.y)) - 2, 0, Hh);
+  const ex = clamp(Math.ceil(Math.max(p0.x, p1.x, p2.x)) + 2, 0, W), ey = clamp(Math.ceil(Math.max(p0.y, p1.y, p2.y)) + 2, 0, Hh);
+  if (ex > sx && ey > sy) ctx.drawImage(img, sx, sy, ex - sx, ey - sy, sx, sy, ex - sx, ey - sy);
+  ctx.restore();
+}
+function drawHomography(ctx, img, H, w, h) {
+  if (Math.abs(H[6]) < 1e-12 && Math.abs(H[7]) < 1e-12) {
+    ctx.save(); ctx.transform(H[0] / H[8], H[3] / H[8], H[1] / H[8], H[4] / H[8], H[2] / H[8], H[5] / H[8]); ctx.drawImage(img, 0, 0); ctx.restore(); return;
+  }
+  const n = 16;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const x0 = w * i / n, x1 = w * (i + 1) / n, y0 = h * j / n, y1 = h * (j + 1) / n;
+    const s00 = { x: x0, y: y0 }, s10 = { x: x1, y: y0 }, s11 = { x: x1, y: y1 }, s01 = { x: x0, y: y1 };
+    const d00 = hApply(H, s00), d10 = hApply(H, s10), d11 = hApply(H, s11), d01 = hApply(H, s01);
+    drawTri(ctx, img, [s00, s10, s11], [d00, d10, d11]);
+    drawTri(ctx, img, [s00, s11, s01], [d00, d11, d01]);
+  }
+}
+
+/* ===================== Sensoren: GPS, Kompass, Wake-Lock, Ton ===================== */
+const Sensors = {
+  fixes: [], last: null, watchId: null, err: null, listeners: new Set(),
+  heading: null, headingT: 0, headingAcc: null, tilt: null, compassOn: false, compassDenied: false,
+  wakeLock: null, ac: null,
+  startGPS() {
+    if (this.watchId != null || !navigator.geolocation) return;
+    this.watchId = navigator.geolocation.watchPosition(p => this._fix(p), e => { this.err = e.message || 'GPS-Fehler'; this._emit(null); },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+  },
+  stopGPS() { if (this.watchId != null) navigator.geolocation.clearWatch(this.watchId); this.watchId = null; },
+  restartGPS() { this.stopGPS(); this.startGPS(); },
+  /* während einer Messung regelmäßig frische Werte anfordern (manche Geräte liefern im Stillstand selten Updates) */
+  keepFresh() {
+    const tick = () => { this.pollOnce(); if (!this.last || Date.now() - this.last.t > 2500) this.restartGPS(); };
+    const iv = setInterval(tick, 2000); tick();
+    return () => clearInterval(iv);
+  },
+  pollOnce() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(p => this._fix(p), () => { }, { enableHighAccuracy: true, maximumAge: 0, timeout: 6000 });
+  },
+  _fix(p) {
+    const f = { t: Date.now(), lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy };
+    if (this.last && this.last.lat === f.lat && this.last.lon === f.lon && this.last.acc === f.acc && f.t - this.last.t < 900) return;
+    this.last = f; this.err = null; this.fixes.push(f);
+    const cut = Date.now() - 180000; while (this.fixes.length && this.fixes[0].t < cut) this.fixes.shift();
+    this._emit(f);
+  },
+  on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
+  _emit(f) { this.listeners.forEach(fn => { try { fn(f); } catch (e) { console.error(e); } }); },
+  /* gewichtetes Mittel (1/σ²) inkl. Streuung in m */
+  mean(fixes) {
+    let sw = 0, la = 0, lo = 0;
+    for (const f of fixes) { const w = 1 / Math.max(f.acc, 1) ** 2; sw += w; la += w * f.lat; lo += w * f.lon; }
+    if (!sw) return null;
+    const lat = la / sw, lon = lo / sw; let v = 0;
+    for (const f of fixes) { const w = 1 / Math.max(f.acc, 1) ** 2, dx = (f.lon - lon) * DEG * R_EARTH * Math.cos(lat * DEG), dy = (f.lat - lat) * DEG * R_EARTH; v += w * (dx * dx + dy * dy); }
+    const accMean = fixes.reduce((s, f) => s + f.acc, 0) / fixes.length, accMin = Math.min(...fixes.map(f => f.acc));
+    return { lat, lon, acc: Math.round(Math.min(accMean, accMin * 1.5) * 10) / 10, sd: Math.round(Math.sqrt(v / sw) * 10) / 10, nfix: fixes.length };
+  },
+  /* Position für ein Foto: Mittel der Messungen ab t0 (max. 12 s zurück), ggf. auf frische Messung warten */
+  async fixSince(t0, waitMs = 4000) {
+    if (!this.last || Date.now() - this.last.t > 6000) {
+      this.pollOnce();
+      await new Promise(res => { const off = this.on(f => { if (f) { off(); res(); } }); setTimeout(() => { off(); res(); }, waitMs); });
+    }
+    if (!this.last) return null;
+    const from = Math.max(t0 - 2000, Date.now() - 12000);
+    let fs = this.fixes.filter(f => f.t >= from); if (!fs.length) fs = [this.last];
+    const m = this.mean(fs); if (m) m.age = Math.round((Date.now() - this.last.t) / 1000);
+    return m;
+  },
+  async enableCompass() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const r = await DeviceOrientationEvent.requestPermission();
+        if (r !== 'granted') { this.compassDenied = true; return false; }
+      }
+    } catch (e) { console.warn(e); return false; }
+    if (this.compassOn) return true;
+    this.compassOn = true;
+    const handler = e => {
+      let hd = null;
+      if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) { hd = e.webkitCompassHeading; this.headingAcc = e.webkitCompassAccuracy; }
+      else if (e.absolute && e.alpha != null) hd = (360 - e.alpha) % 360;
+      if (hd != null) { this.heading = hd; this.headingT = Date.now(); }
+      if (e.beta != null) this.tilt = e.beta;
+    };
+    window.addEventListener('deviceorientationabsolute', handler, true);
+    window.addEventListener('deviceorientation', handler, true);
+    return true;
+  },
+  headingNow(maxAge = 3000) { return (this.heading != null && Date.now() - this.headingT < maxAge) ? Math.round(this.heading) % 360 : null; },
+  async keepAwake(on) {
+    try {
+      if (on) { if ('wakeLock' in navigator && !this.wakeLock && document.visibilityState === 'visible') { this.wakeLock = await navigator.wakeLock.request('screen'); this.wakeLock.addEventListener('release', () => { this.wakeLock = null; }); } }
+      else if (this.wakeLock) { await this.wakeLock.release(); this.wakeLock = null; }
+    } catch (e) { console.warn('wakeLock', e); }
+  },
+  unlockAudio() {
+    try { if (!this.ac) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) { }
+  },
+  beep(n = 2, freq = 880) {
+    try {
+      if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+      if (!this.ac) return;
+      const t0 = this.ac.currentTime;
+      for (let i = 0; i < n; i++) {
+        const o = this.ac.createOscillator(), g = this.ac.createGain(), s = t0 + i * 0.26;
+        o.frequency.value = freq; o.connect(g); g.connect(this.ac.destination);
+        g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.5, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.2);
+        o.start(s); o.stop(s + 0.22);
+      }
+    } catch (e) { }
+  },
+};
+
+/* ===================== Datenhaltung / Projekt ===================== */
+const CATS_DEFAULT = [
+  ['Blase', '#d62828'], ['Riss / Bruch', '#f77f00'], ['Naht / Stoß offen', '#a16207'], ['Anschluss / Attika', '#7b2cbf'],
+  ['Durchdringung', '#3a0ca3'], ['Ablauf / Entwässerung', '#0369a1'], ['Stehendes Wasser', '#0891b2'], ['Lichtkuppel / RWA', '#0f766e'],
+  ['Bewuchs / Verschmutzung', '#4d7c0f'], ['Mechanische Beschädigung', '#9d0208'], ['Sonstiges', '#57606a']];
+const NO_CAT_COLOR = '#334155';
+const DEFAULT_SETTINGS = {
+  remindMin: 15, remindArea: 3000, remindDist: 0, measureSec: 30, photoMax: 4000, drift: true,
+  cats: CATS_DEFAULT.map(c => ({ name: c[0], color: c[1] })),
+  pdf: { mode: 'bubbles', fmt: 'auto', scale: 'auto', photoPages: true, perPage: 2, pps: true, track: false, ppPage: true }
+};
+const S = { project: null, photos: [], pps: [], drones: [], track: { pts: [] }, georef: null, mosaic: null, view: 'projects' };
+
+function withDefaults(settings) {
+  const d = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  const s = Object.assign(d, settings || {});
+  s.pdf = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS.pdf)), (settings || {}).pdf || {});
+  return s;
+}
+async function loadProject(pid) {
+  const p = await DB.get('projects', pid); if (!p) return false;
+  clearThumbCache();
+  p.settings = withDefaults(p.settings);
+  S.project = p;
+  S.photos = (await DB.byPid('photos', pid)).sort((a, b) => a.n - b.n);
+  S.pps = (await DB.byPid('pps', pid)).sort((a, b) => a.n - b.n);
+  S.drones = (await DB.byPid('drones', pid)).sort((a, b) => a.order - b.order);
+  S.track = (await DB.get('tracks', pid)) || { id: pid, pts: [] };
+  try { localStorage.setItem('ds-last', pid); } catch (e) { }
+  computeGeoref();
+  await buildMosaic();
+  return true;
+}
+const saveProject = () => DB.put('projects', S.project);
+const saveTrack = debounce(() => { if (S.project) DB.put('tracks', S.track); }, 3000);
+const catColor = name => (S.project?.settings.cats.find(c => c.name === name) || {}).color || NO_CAT_COLOR;
+function ensureOrigin(fix) { if (S.project && !S.project.origin && fix) { S.project.origin = { lat: fix.lat, lon: fix.lon }; saveProject(); } }
+const sk = g => (g && S.project?.origin) ? toLocal(g.lat, g.lon, S.project.origin) : null;
+const nextNo = arr => arr.reduce((m, x) => Math.max(m, x.n), 0) + 1;
+
+/* ---------- Einpassung: Helmert (GPS-Skizze → Plan) + zeitliche Driftkorrektur ---------- */
+function computeGeoref() {
+  S.georef = null;
+  if (!S.project?.origin) return;
+  const pts = S.pps.filter(p => p.planPos && p.gps && p.active !== false);
+  if (pts.length < 2) return;
+  const src = pts.map(p => sk(p.gps)), dst = pts.map(p => p.planPos);
+  const H = fitSimilarity(src, dst); if (!H) return;
+  const a = H[0], b = H[3], s = Math.hypot(a, b);
+  if (!(s > 0)) return;
+  const res = pts.map((p, i) => { const q = hApply(H, src[i]); const dx = dst[i].x - q.x, dy = dst[i].y - q.y; return { id: p.id, n: p.n, t: p.t, dx, dy, m: Math.hypot(dx, dy) / s }; }).sort((x, y) => x.t - y.t);
+  const rms = Math.sqrt(res.reduce((t, r) => t + r.m * r.m, 0) / res.length);
+  S.georef = { H, a, b, s, res, rms, n: pts.length, drift: !!S.project.settings.drift && pts.length >= 3 };
+}
+function driftAt(t) {
+  const g = S.georef; if (!g || !g.drift) return { x: 0, y: 0 };
+  const r = g.res;
+  if (t <= r[0].t) return { x: r[0].dx, y: r[0].dy };
+  const L = r[r.length - 1]; if (t >= L.t) return { x: L.dx, y: L.dy };
+  for (let i = 0; i < r.length - 1; i++) if (t >= r[i].t && t <= r[i + 1].t) {
+    const f = (t - r[i].t) / Math.max(1, r[i + 1].t - r[i].t);
+    return { x: r[i].dx + f * (r[i + 1].dx - r[i].dx), y: r[i].dy + f * (r[i + 1].dy - r[i].dy) };
+  }
+  return { x: 0, y: 0 };
+}
+function gpsToPlan(gps, t) { const g = S.georef; if (!g || !gps) return null; const q = sk(gps); if (!q) return null; const p = hApply(g.H, q), d = driftAt(t); return { x: p.x + d.x, y: p.y + d.y }; }
+function photoPos(ph, space) { if (space === 'plan') return ph.manualPos || gpsToPlan(ph.gps, ph.t); return sk(ph.gps); }
+function ppPos(pp, space) { if (space === 'plan') return pp.planPos || gpsToPlan(pp.gps, pp.t); return sk(pp.gps); }
+/* Blickrichtung als Winkel im jeweiligen Koordinatensystem */
+function photoDir(ph, space, pos) {
+  if (space === 'plan' && ph.target && pos) return Math.atan2(ph.target.y - pos.y, ph.target.x - pos.x);
+  if (ph.heading == null) return null;
+  const hr = ph.heading * DEG; let vx = Math.sin(hr), vy = -Math.cos(hr);
+  if (space === 'plan') { const g = S.georef; if (!g) return null; const x = g.a * vx - g.b * vy, y = g.b * vx + g.a * vy; vx = x; vy = y; }
+  return Math.atan2(vy, vx);
+}
+function northVec(space) { if (space === 'sketch') return { x: 0, y: -1 }; const g = S.georef; if (!g) return null; const L = Math.hypot(g.a, g.b); return { x: g.b / L, y: -g.a / L }; }
+function trackLen() { let d = 0, last = null; for (const p of S.track.pts) { const q = sk(p); if (last && q) d += Math.hypot(q.x - last.x, q.y - last.y); last = q; } return d; }
+
+/* ---------- Bilder ---------- */
+function loadImgEl(blob) {
+  return new Promise((res, rej) => { const im = new Image(); const u = URL.createObjectURL(blob); im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(u), 2000); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Bild konnte nicht gelesen werden')); }; im.src = u; });
+}
+async function loadImg(blob) {
+  if (!blob) throw new Error('Bild fehlt');
+  if (window.createImageBitmap) { try { return await createImageBitmap(blob); } catch (e) { } }
+  return loadImgEl(blob);
+}
+function canvasBlob(img, w, h, q = 0.85) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
+  return new Promise(r => c.toBlob(b => { c.width = c.height = 0; r(b); }, 'image/jpeg', q));
+}
+async function processPhoto(file, maxSide) {
+  const img = await loadImgEl(file);
+  const W = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, maxSide / Math.max(W, H));
+  const w = Math.round(W * k), h = Math.round(H * k);
+  const full = await canvasBlob(img, w, h, 0.85);
+  const tk = Math.min(1, 480 / Math.max(W, H));
+  const thumb = await canvasBlob(img, Math.round(W * tk), Math.round(H * tk), 0.75);
+  return { full, thumb, w, h };
+}
+
+/* ---------- Mosaik aus verknüpften Drohnenbildern (Plan-Koordinaten = Pixel des Basisbildes) ---------- */
+async function buildMosaic() {
+  S.mosaic = null;
+  const linked = S.drones.filter(d => d.M);
+  if (!linked.length) return;
+  const corners = [];
+  for (const d of linked) for (const c of [{ x: 0, y: 0 }, { x: d.w, y: 0 }, { x: d.w, y: d.h }, { x: 0, y: d.h }]) corners.push(hApply(d.M, c));
+  const b = bbox(corners); const W = b.maxx - b.minx, H = b.maxy - b.miny;
+  const lim = isCoarse() ? 4096 : 7000, areaLim = isCoarse() ? 16e6 : 40e6;
+  const f = Math.min(1, lim / W, lim / H, Math.sqrt(areaLim / (W * H)));
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.ceil(W * f)); cv.height = Math.max(1, Math.ceil(H * f));
+  const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+  const T = [f, 0, -b.minx * f, 0, f, -b.miny * f, 0, 0, 1];
+  for (const d of [...linked].sort((x, y) => (y.base ? 1 : 0) - (x.base ? 1 : 0) || x.order - y.order)) {
+    try { const img = await loadImg(await DB.getBlob('dr:' + d.id)); drawHomography(ctx, img, hMul(T, d.M), d.w, d.h); if (img.close) img.close(); }
+    catch (e) { console.error(e); }
+  }
+  S.mosaic = { canvas: cv, minx: b.minx, miny: b.miny, maxx: b.maxx, maxy: b.maxy, f };
+}
+async function importDroneFiles(files) {
+  for (const f of files) {
+    toast('Lade ' + f.name + ' …', 4000);
+    const img = await loadImgEl(f);
+    const W = img.naturalWidth, H = img.naturalHeight, lim = isCoarse() ? 4096 : 6000;
+    const k = Math.min(1, lim / Math.max(W, H), Math.sqrt((isCoarse() ? 12e6 : 24e6) / (W * H)));
+    const w = Math.round(W * k), h = Math.round(H * k);
+    const full = await canvasBlob(img, w, h, 0.88);
+    const tk = 240 / Math.max(w, h);
+    const th = await canvasBlob(img, Math.round(w * tk), Math.round(h * tk), 0.7);
+    const id = uid(), hasBase = S.drones.some(d => d.base);
+    const rec = { id, pid: S.project.id, order: S.drones.reduce((m, d) => Math.max(m, d.order), -1) + 1, name: f.name, w, h, base: !hasBase, M: hasBase ? null : H_ID(), pairs: [], ttype: null };
+    await DB.putBlob('dr:' + id, full); await DB.putBlob('drth:' + id, th); await DB.put('drones', rec);
+    S.drones.push(rec);
+  }
+  await buildMosaic();
+}
+/* Anderes Bild zur Basis machen: alle Plan-Koordinaten werden umgerechnet */
+async function setBase(d) {
+  if (!d.M) return;
+  const Hb = hInv(d.M); if (!Hb) return;
+  for (const x of S.drones) {
+    if (x.M) x.M = x.id === d.id ? H_ID() : hMul(Hb, x.M);
+    x.base = x.id === d.id;
+    if (x.pairs) x.pairs = x.pairs.map(p => { const q = hApply(Hb, { x: p.px, y: p.py }); return { ...p, px: q.x, py: q.y }; });
+    await DB.put('drones', x);
+  }
+  for (const ph of S.photos) { let ch = false; if (ph.manualPos) { ph.manualPos = hApply(Hb, ph.manualPos); ch = true; } if (ph.target) { ph.target = hApply(Hb, ph.target); ch = true; } if (ch) await DB.put('photos', ph); }
+  for (const pp of S.pps) if (pp.planPos) { pp.planPos = hApply(Hb, pp.planPos); await DB.put('pps', pp); }
+  computeGeoref(); await buildMosaic();
+}
+async function clearPlanRefs() {
+  for (const ph of S.photos) if (ph.manualPos || ph.target) { ph.manualPos = null; ph.target = null; await DB.put('photos', ph); }
+  for (const pp of S.pps) if (pp.planPos) { pp.planPos = null; await DB.put('pps', pp); }
+}
+async function deleteDrone(d) {
+  const others = S.drones.filter(x => x.id !== d.id && x.M);
+  if (d.base) {
+    if (others.length) await setBase(others[0]);
+    else {
+      await clearPlanRefs();
+      const rest = S.drones.filter(x => x.id !== d.id);
+      if (rest.length) { rest[0].base = true; rest[0].M = H_ID(); rest[0].pairs = []; await DB.put('drones', rest[0]); }
+    }
+  }
+  await DB.delBlob('dr:' + d.id); await DB.delBlob('drth:' + d.id); await DB.del('drones', d.id);
+  S.drones = S.drones.filter(x => x.id !== d.id);
+  computeGeoref(); await buildMosaic();
+}
+async function deletePhoto(ph) {
+  await DB.delBlob('img:' + ph.id); await DB.delBlob('th:' + ph.id);
+  for (const a of ph.audio || []) await DB.delBlob('au:' + a.id);
+  await DB.del('photos', ph.id); S.photos = S.photos.filter(x => x.id !== ph.id);
+}
+async function deletePP(pp) {
+  await DB.delBlob('pp:' + pp.id); await DB.delBlob('ppth:' + pp.id);
+  for (const a of pp.audio || []) await DB.delBlob('au:' + a.id);
+  await DB.del('pps', pp.id); S.pps = S.pps.filter(x => x.id !== pp.id); computeGeoref();
+}
+async function deleteProject(id) {
+  const [ph, pp, dr] = await Promise.all([DB.byPid('photos', id), DB.byPid('pps', id), DB.byPid('drones', id)]);
+  for (const x of ph) { await DB.delBlob('img:' + x.id); await DB.delBlob('th:' + x.id); for (const a of x.audio || []) await DB.delBlob('au:' + a.id); await DB.del('photos', x.id); }
+  for (const x of pp) { await DB.delBlob('pp:' + x.id); await DB.delBlob('ppth:' + x.id); for (const a of x.audio || []) await DB.delBlob('au:' + a.id); await DB.del('pps', x.id); }
+  for (const x of dr) { await DB.delBlob('dr:' + x.id); await DB.delBlob('drth:' + x.id); await DB.del('drones', x.id); }
+  await DB.del('tracks', id); await DB.del('projects', id);
+}
+
+/* ===================== Kamera, Audio, Diktat ===================== */
+const Cam = {
+  cb: null,
+  capture(cb) { this.cb = cb; const i = $('#cam-input'); i.value = ''; i.click(); }
+};
+const Rec = {
+  mr: null, chunks: [], stream: null, t0: 0,
+  mime() { for (const m of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; },
+  async start() {
+    if (!window.MediaRecorder || !navigator.mediaDevices) throw new Error('Audioaufnahme wird hier nicht unterstützt');
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const m = this.mime();
+    this.mr = new MediaRecorder(this.stream, m ? { mimeType: m } : undefined);
+    this.chunks = [];
+    this.mr.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
+    this.mr.start(1000); this.t0 = Date.now();
+  },
+  stop() {
+    return new Promise(res => {
+      if (!this.mr) return res(null);
+      const mr = this.mr;
+      mr.onstop = () => {
+        const type = (mr.mimeType || this.chunks[0]?.type || 'audio/mp4').split(';')[0];
+        const blob = new Blob(this.chunks, { type });
+        this.stream?.getTracks().forEach(t => t.stop());
+        const dur = Math.round((Date.now() - this.t0) / 100) / 10;
+        this.mr = null; this.stream = null;
+        res({ blob, dur, mime: type });
+      };
+      mr.stop();
+    });
+  },
+  get active() { return !!this.mr; }
+};
+const audioExt = mime => /mp4|m4a|aac/.test(mime) ? 'm4a' : /webm/.test(mime) ? 'webm' : /ogg/.test(mime) ? 'ogg' : 'audio';
+const Dict = {
+  rec: null,
+  supported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
+  start(onText, onEnd) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const r = new SR(); r.lang = 'de-DE'; r.continuous = true; r.interimResults = true;
+    let fin = '';
+    r.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else interim += t; } onText(fin, interim); };
+    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Diktat: ' + (e.error === 'not-allowed' ? 'Mikrofon/Spracherkennung nicht erlaubt' : e.error)); };
+    r.onend = () => { this.rec = null; onEnd && onEnd(fin); };
+    r.start(); this.rec = r;
+  },
+  stop() { if (this.rec) try { this.rec.stop(); } catch (e) { } }
+};
+/* Notiz-Block: Text (iOS-Tastatur-Diktat), Live-Diktat, Sprachnotizen */
+function mountNotes(el, rec, store, sheet) {
+  el.innerHTML = `<label class="f">Notiz</label>
+    <textarea class="note" rows="3" placeholder="Text eingeben – oder Mikrofon-Taste der Tastatur zum Diktieren"></textarea>
+    <div class="row gap wrap" style="margin-top:8px"><button class="btn" data-a="dict">🎙 Diktieren</button><button class="btn" data-a="rec">⏺ Sprachnotiz</button></div>
+    <div class="audios"></div>`;
+  const ta = el.querySelector('textarea'), bD = el.querySelector('[data-a=dict]'), bR = el.querySelector('[data-a=rec]'), list = el.querySelector('.audios');
+  ta.value = rec.note || '';
+  const save = () => rec._deleted ? Promise.resolve() : DB.put(store, rec);
+  const saveNote = debounce(() => { rec.note = ta.value; save(); }, 350);
+  ta.oninput = saveNote;
+  const urls = [];
+  const renderAudios = async () => {
+    list.innerHTML = '';
+    for (const a of rec.audio || []) {
+      const b = await DB.getBlob('au:' + a.id); if (!b) continue;
+      const u = URL.createObjectURL(b); urls.push(u);
+      const row = document.createElement('div'); row.className = 'au';
+      row.innerHTML = `<audio controls preload="metadata" src="${u}"></audio><span class="small muted">${fmtNum(a.dur || 0, 0)} s</span><button class="icon-btn" title="Löschen">🗑</button>`;
+      row.querySelector('button').onclick = async () => { if (!await confirmDlg('Sprachnotiz löschen?', 'Löschen', true)) return; rec.audio = rec.audio.filter(x => x.id !== a.id); await DB.delBlob('au:' + a.id); await save(); renderAudios(); };
+      list.appendChild(row);
+    }
+  };
+  renderAudios();
+  let base = '';
+  bD.onclick = () => {
+    if (!Dict.supported()) { toast('Live-Diktat ist hier nicht verfügbar – tippe ins Notizfeld und nutze die Mikrofon-Taste der Tastatur.', 4500); ta.focus(); return; }
+    if (Dict.rec) { Dict.stop(); return; }
+    base = ta.value.trim();
+    bD.textContent = '⏹ Diktat beenden'; bD.classList.add('rec');
+    Dict.start((fin, interim) => { ta.value = (base ? base + ' ' : '') + fin + interim; },
+      fin => { ta.value = (base ? base + ' ' : '') + fin; rec.note = ta.value.trim(); save(); bD.textContent = '🎙 Diktieren'; bD.classList.remove('rec'); });
+  };
+  let timer = null;
+  const stopRec = async () => {
+    clearInterval(timer);
+    const r = await Rec.stop(); if (!r) return;
+    const id = uid(); await DB.putBlob('au:' + id, r.blob);
+    rec.audio = rec.audio || []; rec.audio.push({ id, dur: r.dur, mime: r.mime, t: Date.now() });
+    await save(); bR.textContent = '⏺ Sprachnotiz'; bR.classList.remove('rec'); renderAudios();
+  };
+  bR.onclick = async () => {
+    if (Rec.active) { await stopRec(); return; }
+    try { await Rec.start(); } catch (e) { toast('Aufnahme nicht möglich: ' + e.message, 4000); return; }
+    bR.classList.add('rec');
+    const upd = () => { bR.textContent = '⏹ Stopp ' + fmtDur(Date.now() - Rec.t0).replace(' min', ''); };
+    upd(); timer = setInterval(upd, 500);
+  };
+  if (sheet) sheet._cleanups.push(() => { if (Rec.active) stopRec(); if (Dict.rec) Dict.stop(); rec.note = ta.value.trim(); save(); setTimeout(() => urls.forEach(u => URL.revokeObjectURL(u)), 500); });
+}
+
+/* ===================== Begehung ===================== */
+const CELL = 10; // m – Rastergröße für „begangene Fläche“
+const Walk = {
+  active: false, start: 0, timer: null, cellsSince: new Set(), distSince: 0, lastAcc: null,
+  snoozeUntil: 0, lastBeep: 0, bannerKey: null, lastPersist: 0,
+  async begin() {
+    Sensors.unlockAudio();
+    const cp = Sensors.enableCompass();
+    Sensors.startGPS();
+    await cp;
+    await Sensors.keepAwake(true);
+    const ws = S.project.walk || {};
+    this.active = true; this.start = Date.now();
+    this.distSince = ws.distSince || 0; this.cellsSince = new Set(ws.cellsSince || []);
+    this.lastAcc = null; this.bannerKey = null; this.snoozeUntil = 0; this.lastBeep = 0;
+    clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 2000);
+    if (S.view === 'walk') renderWalk();
+    if (Sensors.compassDenied) toast('Kompass nicht freigegeben – Blickrichtung kann später im Plan gesetzt werden.', 4500);
+  },
+  end() {
+    this.active = false; clearInterval(this.timer); this.timer = null;
+    Sensors.keepAwake(false); this.persist(); saveTrack();
+    if (S.view === 'walk') renderWalk();
+  },
+  persist() { if (!S.project) return; S.project.walk = { distSince: Math.round(this.distSince), cellsSince: [...this.cellsSince] }; saveProject(); this.lastPersist = Date.now(); },
+  onFix(f) {
+    if (!this.active || !f || !S.project?.origin || f.acc > 25) return;
+    const p = sk(f); const last = this.lastAcc;
+    const step = last ? Math.hypot(p.x - last.x, p.y - last.y) : Infinity;
+    if (step >= Math.max(3, f.acc * 0.6)) {
+      if (last) this.distSince += step;
+      this.lastAcc = p;
+      S.track.pts.push({ t: f.t, lat: +f.lat.toFixed(7), lon: +f.lon.toFixed(7), acc: Math.round(f.acc) });
+      saveTrack();
+    }
+    this.cellsSince.add(Math.floor(p.x / CELL) + ',' + Math.floor(p.y / CELL));
+  },
+  onPP() { this.distSince = 0; this.cellsSince.clear(); this.snoozeUntil = 0; this.bannerKey = null; this.persist(); },
+  lastPPt() { return S.pps.length ? Math.max(...S.pps.map(p => p.t)) : (this.start || Date.now()); },
+  status() {
+    const st = S.project.settings, since = Date.now() - this.lastPPt(), area = this.cellsSince.size * CELL * CELL, dist = this.distSince;
+    const reasons = [];
+    if (st.remindMin > 0 && since >= st.remindMin * 60000) reasons.push(st.remindMin + ' min vergangen');
+    if (st.remindArea > 0 && area >= st.remindArea) reasons.push(fmtNum(st.remindArea) + ' m² begangen');
+    if (st.remindDist > 0 && dist >= st.remindDist) reasons.push(fmtNum(st.remindDist) + ' m gelaufen');
+    const frac = Math.max(st.remindMin > 0 ? since / (st.remindMin * 60000) : 0, st.remindArea > 0 ? area / st.remindArea : 0, st.remindDist > 0 ? dist / st.remindDist : 0);
+    return { since, area, dist, reasons, due: reasons.length > 0, first: S.pps.length === 0, frac: Math.min(1, frac) };
+  },
+  tick() {
+    if (!this.active || !S.project) return;
+    const rs = this.status(), now = Date.now();
+    if (rs.due && !rs.first && now >= this.snoozeUntil && now - this.lastBeep > 180000 && !PPW.open) {
+      this.lastBeep = now; Sensors.beep(3);
+      if (S.view !== 'walk') toast('⏰ Zeit für einen Passpunkt (' + rs.reasons.join(', ') + ')', 5000);
+    }
+    if (now - this.lastPersist > 30000) this.persist();
+    if (S.view === 'walk') updateWalkStatus();
+  },
+  updateBanner(rs) {
+    const b = $('#rem-banner'); if (!b) return;
+    const now = Date.now();
+    const key = !this.active ? 'none' : rs.first ? 'first' : (rs.due && now >= this.snoozeUntil) ? 'due:' + rs.reasons.join('|') : 'none';
+    if (key === this.bannerKey) return; this.bannerKey = key;
+    if (key === 'none') { b.className = 'banner hidden'; b.innerHTML = ''; return; }
+    if (key === 'first') {
+      b.className = 'banner first';
+      b.innerHTML = `📍 <b>Starte mit einem Passpunkt</b> an einer markanten Stelle (z. B. Dachecke, Lichtkuppel). Die App erinnert dich danach automatisch.<div class="row gap"><button class="btn primary sm" data-a="pp">Passpunkt setzen</button></div>`;
+    } else {
+      b.className = 'banner';
+      b.innerHTML = `⏰ <b>Zeit für einen Passpunkt</b> – ${esc(rs.reasons.join(', '))}.<div class="row gap"><button class="btn primary sm" data-a="pp">Jetzt setzen</button><button class="btn sm" data-a="snooze">In 5 min erinnern</button></div>`;
+    }
+    const bp = b.querySelector('[data-a=pp]'); if (bp) bp.onclick = () => openPPWizard();
+    const bs = b.querySelector('[data-a=snooze]'); if (bs) bs.onclick = () => { this.snoozeUntil = Date.now() + 300000; this.updateBanner(this.status()); };
+  }
+};
+
+function renderWalk() {
+  const m = $('#main');
+  m.innerHTML = `<div class="pad">
+    <div class="statgrid">
+      <div class="stat"><span class="lbl">GPS</span><span class="val" id="st-gps">–</span></div>
+      <div class="stat"><span class="lbl">Kompass</span><span class="val" id="st-cmp">–</span></div>
+      <div class="stat"><span class="lbl">Fotos</span><span class="val" id="st-n">0</span></div>
+      <div class="stat"><span class="lbl">Passpkt.</span><span class="val" id="st-pp">0</span></div>
+    </div>
+    <div id="rem-banner" class="banner hidden"></div>
+    <div class="meter" id="pp-meter"></div>
+    <button class="bigbtn" id="btn-photo">📷 Foto</button>
+    <div class="row gap"><button class="btn big" id="btn-pp">📍 Passpunkt</button><button class="btn big ${Walk.active ? '' : 'dark'}" id="btn-walk">${Walk.active ? '■ Beenden' : '▶ Begehung starten'}</button></div>
+    <h3>Letzte Fotos</h3><div class="thumbs" id="recent"></div>
+    <details class="card help small"><summary><b>Ablauf</b></summary><ol>
+      <li><b>Begehung starten</b> – gibt GPS und Kompass frei, der Bildschirm bleibt an.</li>
+      <li>Zuerst einen <b>Passpunkt</b> an einer markanten Stelle setzen. Die App erinnert dich nach Zeit/Fläche an weitere (Einstellungen im Tab Export).</li>
+      <li><b>Schäden fotografieren</b>, Schadensart wählen, Notiz diktieren oder Sprachnotiz aufnehmen.</li>
+      <li>Drohne fliegen: <b>senkrechte</b> Übersichtsfotos, mit Überlappung. Reihenfolge egal.</li>
+      <li>Tab <b>Plan</b>: Drohnenbilder laden und verknüpfen, Passpunkte im Bild antippen → alle Fotos werden eingepasst.</li>
+      <li>Tab <b>Export</b>: PDF-Plan erstellen, Projekt als ZIP sichern.</li></ol></details>
+  </div>`;
+  $('#btn-photo').onclick = () => capturePhoto();
+  $('#btn-pp').onclick = () => openPPWizard();
+  $('#btn-walk').onclick = () => Walk.active ? Walk.end() : Walk.begin();
+  Walk.bannerKey = null;
+  renderRecent(); updateWalkStatus();
+}
+async function renderRecent() {
+  const r = $('#recent'); if (!r) return;
+  const last = [...S.photos].sort((a, b) => b.t - a.t).slice(0, 12);
+  r.innerHTML = last.length ? last.map(p => `<button class="thumb" data-id="${p.id}"><img data-th="th:${p.id}" alt=""><span class="no">${p.n}</span>${p.cat ? `<span class="dot" style="background:${catColor(p.cat)}"></span>` : ''}</button>`).join('') : '<span class="small muted">Noch keine Fotos.</span>';
+  $$('.thumb', r).forEach(b => b.onclick = () => { const ph = S.photos.find(x => x.id === b.dataset.id); if (ph) openPhotoSheet(ph); });
+  fillThumbs(r);
+}
+function updateWalkStatus() {
+  const g = $('#st-gps'); if (!g) return;
+  const f = Sensors.last;
+  if (f) { const age = (Date.now() - f.t) / 1000; g.textContent = age > 20 ? 'alt' : '±' + fmtNum(f.acc, f.acc < 10 ? 1 : 0) + ' m'; g.className = 'val ' + (age > 20 ? 'muted' : f.acc <= 5 ? 'ok' : f.acc <= 12 ? 'warn' : 'bad'); }
+  else { g.textContent = Sensors.err ? 'Fehler' : Sensors.watchId != null ? 'sucht …' : 'aus'; g.className = 'val ' + (Sensors.err ? 'bad' : 'muted'); }
+  const c = $('#st-cmp'), hd = Sensors.headingNow();
+  c.textContent = hd != null ? hd + '° ' + dirName(hd) : (Sensors.compassOn ? '–' : 'aus'); c.className = 'val ' + (hd != null ? '' : 'muted');
+  $('#st-n').textContent = S.photos.length; $('#st-pp').textContent = S.pps.length;
+  const mt = $('#pp-meter');
+  if (Walk.active) {
+    const rs = Walk.status(), st = S.project.settings;
+    mt.innerHTML = `Seit letztem Passpunkt: <b>${fmtDur(rs.since)}</b> · ${fmtNum(rs.area)} m²${st.remindDist > 0 ? ' · ' + fmtNum(rs.dist) + ' m' : ''}<div class="bar"><i style="width:${rs.frac * 100}%;background:${rs.frac >= 1 ? 'var(--acc)' : 'var(--blue)'}"></i></div>`;
+    Walk.updateBanner(rs);
+  } else {
+    mt.innerHTML = `<span class="muted">Begehung nicht aktiv.</span>${S.track.pts.length > 1 ? ' Bisheriger Laufweg: ' + fmtNum(trackLen()) + ' m' : ''}`;
+    Walk.updateBanner({});
+  }
+}
+
+/* ---------- Foto aufnehmen ---------- */
+function capturePhoto() {
+  if (!S.project) return;
+  const pc = { t: Date.now(), heading: Sensors.headingNow(), tilt: Sensors.tilt };
+  Sensors.startGPS();
+  Cam.capture(file => addPhoto(file, pc));
+}
+async function addPhoto(file, pc) {
+  toast('Foto wird gespeichert …', 5000);
+  await sleep(450);
+  const t = Date.now();
+  const heading = Sensors.headingNow(2500) ?? pc.heading ?? null;
+  const tilt = Sensors.tilt ?? pc.tilt;
+  const gps = await Sensors.fixSince(pc.t);
+  if (gps) ensureOrigin(gps);
+  let r;
+  try { r = await processPhoto(file, S.project.settings.photoMax); } catch (e) { toast(e.message); return; }
+  const id = uid();
+  const rec = { id, pid: S.project.id, n: nextNo(S.photos), t, gps, heading, headingAcc: Sensors.headingAcc ?? null, tilt: tilt != null ? Math.round(tilt) : null, cat: '', note: '', audio: [], manualPos: null, target: null, w: r.w, h: r.h };
+  await DB.putBlob('img:' + id, r.full); await DB.putBlob('th:' + id, r.thumb); await DB.put('photos', rec);
+  S.photos.push(rec);
+  toast('Foto ' + rec.n + ' gespeichert' + (gps ? ' (GPS ±' + fmtNum(gps.acc, 0) + ' m)' : ' – ohne GPS'));
+  renderTop();
+  if (S.view === 'walk') { updateWalkStatus(); renderRecent(); }
+  openPhotoSheet(rec, { fresh: true });
+}
+function photoMeta(ph) {
+  const parts = [fmtDT(ph.t)];
+  parts.push(ph.gps ? `GPS ±${fmtNum(ph.gps.acc, 1)} m (${ph.gps.nfix} Mess.)` : '<span class="bad">ohne GPS</span>');
+  if (ph.heading != null) parts.push(`Blick ${ph.heading}° ${dirName(ph.heading)} (Kompass)`);
+  if (ph.tilt != null) parts.push(`Neigung ${Math.round(90 - ph.tilt)}° nach unten`);
+  if (ph.manualPos) parts.push('<span class="ok">Position manuell gesetzt</span>' + (ph.target ? ' · Schadensstelle markiert' : ''));
+  else if (S.georef && ph.gps) parts.push('<span class="ok">über Passpunkte eingepasst</span>');
+  return parts.join(' · ');
+}
+async function openPhotoSheet(ph, opts = {}) {
+  const cats = S.project.settings.cats;
+  const w = Sheet.open(`
+    <div class="ph-img"><img id="ph-img" alt=""></div>
+    <div class="meta">${photoMeta(ph)}</div>
+    <label class="f">Schadensart</label>
+    <div class="chips">${cats.map(c => `<button class="chip ${ph.cat === c.name ? 'on' : ''}" data-cat="${esc(c.name)}" style="--c:${c.color}">${esc(c.name)}</button>`).join('')}</div>
+    <div class="notes"></div>
+    <div class="row gap wrap" style="margin-top:12px"><button class="btn" id="ph-place">📍 Auf Plan setzen</button><button class="btn danger" id="ph-del">Löschen</button></div>
+    ${opts.fresh ? '<div style="height:10px"></div><button class="btn primary big full" id="ph-next">📷 Nächstes Foto</button>' : ''}`, { title: 'Foto ' + ph.n });
+  thumbURL('th:' + ph.id).then(u => { if (u) w.querySelector('#ph-img').src = u; });
+  DB.getBlob('img:' + ph.id).then(b => { if (!b) return; const u = URL.createObjectURL(b); w.querySelector('#ph-img').src = u; w._cleanups.push(() => setTimeout(() => URL.revokeObjectURL(u), 400)); });
+  w.querySelector('.ph-img').onclick = () => showFullImage('img:' + ph.id);
+  $$('.chip', w).forEach(b => b.onclick = () => {
+    ph.cat = ph.cat === b.dataset.cat ? '' : b.dataset.cat;
+    $$('.chip', w).forEach(x => x.classList.toggle('on', x.dataset.cat === ph.cat));
+    DB.put('photos', ph);
+  });
+  mountNotes(w.querySelector('.notes'), ph, 'photos', w);
+  w._cleanups.push(() => { if (S.view === 'walk') renderRecent(); else if (S.view === 'list') renderList(); else if (S.view === 'plan') Plan.viewer?.render(); });
+  w.querySelector('#ph-place').onclick = () => {
+    if (!S.mosaic) { toast('Erst ein Drohnenbild oder einen Plan laden (Tab Plan → Bilder).', 4000); return; }
+    Sheet.closeAll(); go('plan'); Plan.setMode('place', ph.id);
+  };
+  w.querySelector('#ph-del').onclick = async () => {
+    if (!await confirmDlg('Foto ' + ph.n + ' mit Notizen und Sprachnotizen löschen?', 'Löschen', true)) return;
+    ph._deleted = true; await deletePhoto(ph); Sheet.close(w); renderTop(); toast('Foto gelöscht');
+  };
+  const nx = w.querySelector('#ph-next'); if (nx) nx.onclick = () => { Sheet.close(w); capturePhoto(); };
+}
+
+/* ---------- Passpunkt-Assistent: Foto → 30 s Mittelung → Beschreibung ---------- */
+const PPW = { open: false };
+function openPPWizard() {
+  if (PPW.open || !S.project) return;
+  Sensors.startGPS(); Sensors.unlockAudio();
+  const n = nextNo(S.pps), sec = S.project.settings.measureSec || 30;
+  const st = { photo: null, thumb: null };
+  let meas = null, cancelled = false;
+  PPW.open = true;
+  const w = Sheet.open('<div class="steps"><span></span><span></span><span></span></div><div id="ppw"></div>', {
+    title: 'Passpunkt P' + n, modal: true,
+    onclose: () => { cancelled = true; PPW.open = false; if (meas) meas.stop(); }
+  });
+  const body = w.querySelector('#ppw'), steps = $$('.steps span', w);
+  const setStep = i => steps.forEach((s, j) => s.classList.toggle('on', j <= i));
+  const step1 = () => {
+    setStep(0);
+    body.innerHTML = `<p><b>1 · Markanten Punkt wählen</b><br>z. B. Dachecke, Ecke einer Lichtkuppel, Ablauf, Lüfter. Er muss später im Drohnenbild eindeutig zu erkennen sein.</p>
+      <button class="btn primary big full" id="w-photo">📷 Foto vom Punkt</button><div style="height:8px"></div><button class="btn full" id="w-skip">Ohne Foto weiter</button>`;
+    body.querySelector('#w-photo').onclick = () => Cam.capture(async file => {
+      if (cancelled) return;
+      body.innerHTML = '<p class="muted">Foto wird verarbeitet …</p>';
+      try { const r = await processPhoto(file, 2400); st.photo = r.full; st.thumb = r.thumb; } catch (e) { toast(e.message); }
+      step2();
+    });
+    body.querySelector('#w-skip').onclick = step2;
+  };
+  const step2 = () => {
+    setStep(1);
+    const C = 2 * Math.PI * 84;
+    body.innerHTML = `<p><b>2 · Handy auf den Punkt legen</b><br>Leg das Handy genau auf die Stelle und bewege es ${sec} s nicht. Die GPS-Position wird gemittelt.</p>
+      <div class="ring"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="84" fill="none" stroke="#d3dae2" stroke-width="14"/><circle id="w-arc" cx="95" cy="95" r="84" fill="none" stroke="#ea580c" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="num" id="w-num">${sec}</div></div>
+      <div class="meta" id="w-stat" style="text-align:center">GPS: ${Sensors.last ? '±' + fmtNum(Sensors.last.acc, 1) + ' m' : 'sucht …'}</div>
+      <div style="height:10px"></div><button class="btn primary big full" id="w-start">▶ Messung starten (3 s Vorlauf)</button>`;
+    const num = body.querySelector('#w-num'), arc = body.querySelector('#w-arc'), stat = body.querySelector('#w-stat'), bs = body.querySelector('#w-start');
+    bs.onclick = async () => {
+      bs.disabled = true; bs.textContent = 'Handy jetzt hinlegen …';
+      for (let i = 3; i > 0; i--) { if (cancelled) return; num.textContent = i; num.style.color = 'var(--acc)'; await sleep(1000); }
+      if (cancelled) return;
+      num.style.color = ''; bs.textContent = 'Messung läuft – nicht bewegen';
+      const fixes = [], t0 = Date.now();
+      const off = Sensors.on(f => { if (f) fixes.push(f); });
+      const stopFresh = Sensors.keepFresh();
+      const ui = setInterval(() => {
+        const el = (Date.now() - t0) / 1000;
+        num.textContent = Math.max(0, Math.ceil(sec - el));
+        arc.setAttribute('stroke-dashoffset', C * (1 - Math.min(1, el / sec)));
+        const m = fixes.length ? Sensors.mean(fixes) : null;
+        stat.innerHTML = `${fixes.length} Messungen${m ? ` · Mittel ±${fmtNum(m.acc, 1)} m · Streuung ${fmtNum(m.sd, 1)} m` : ''}`;
+      }, 250);
+      meas = { stop: () => { off(); stopFresh(); clearInterval(ui); } };
+      await sleep(sec * 1000);
+      meas.stop(); meas = null;
+      if (cancelled) return;
+      if (!fixes.length && Sensors.last && Date.now() - Sensors.last.t < 20000) fixes.push(Sensors.last);
+      if (!fixes.length) { Sensors.beep(1, 440); stat.innerHTML = '<span class="bad">Kein GPS-Signal empfangen.</span>'; bs.disabled = false; bs.textContent = '↻ Messung wiederholen'; return; }
+      Sensors.beep(2, 1200);
+      const g = Sensors.mean(fixes); ensureOrigin(g);
+      const id = uid();
+      const rec = { id, pid: S.project.id, n, t: Math.round((t0 + Date.now()) / 2), gps: g, dur: sec, hasPhoto: !!st.photo, note: '', audio: [], planPos: null, active: true };
+      if (st.photo) { await DB.putBlob('pp:' + id, st.photo); await DB.putBlob('ppth:' + id, st.thumb); }
+      await DB.put('pps', rec); S.pps.push(rec); S.pps.sort((a, b) => a.n - b.n);
+      Walk.onPP(); computeGeoref(); renderTop();
+      step3(rec);
+    };
+  };
+  const step3 = rec => {
+    setStep(2);
+    const g = rec.gps;
+    body.innerHTML = `<p><b>3 · Beschreibung</b><br>Was ist der Punkt? (z. B. „NW-Ecke Attika“). Diktieren, Sprachnotiz aufnehmen oder tippen.</p>
+      <div class="meta">P${rec.n} gespeichert: ${g.nfix} Messungen · ±${fmtNum(g.acc, 1)} m · Streuung ${fmtNum(g.sd, 1)} m${g.acc > 10 ? ' · <span class="warn">ungenau – ggf. wiederholen</span>' : ''}</div>
+      <div class="notes"></div><div style="height:12px"></div><button class="btn primary big full" id="w-done">✓ Fertig</button>`;
+    mountNotes(body.querySelector('.notes'), rec, 'pps', w);
+    body.querySelector('#w-done').onclick = () => { Sheet.close(w); toast('Passpunkt P' + rec.n + ' gespeichert'); };
+  };
+  w._cleanups.push(() => { if (S.view === 'walk') updateWalkStatus(); else if (S.view === 'plan') Plan.render(); else if (S.view === 'list') renderList(); });
+  step1();
+}
+function openPPSheet(pp) {
+  const g = pp.gps, r = S.georef?.res.find(x => x.id === pp.id);
+  const w = Sheet.open(`${pp.hasPhoto ? '<div class="ph-img"><img id="pp-img" alt=""></div>' : ''}
+    <div class="meta">${fmtDT(pp.t)} · Mittel aus ${g.nfix} Messungen (${pp.dur || '?'} s) · ±${fmtNum(g.acc, 1)} m · Streuung ${fmtNum(g.sd, 1)} m<br>
+    ${pp.planPos ? '<span class="ok">Im Plan zugeordnet</span>' + (r && S.georef.n > 2 ? ' · Restklaffung ' + fmtNum(r.m, 2) + ' m' : '') : '<span class="warn">Noch nicht im Plan zugeordnet</span>'}</div>
+    <label class="check"><input type="checkbox" id="pp-act" ${pp.active !== false ? 'checked' : ''}> Für die Einpassung verwenden</label>
+    <div class="notes"></div>
+    <div class="row gap wrap" style="margin-top:12px"><button class="btn" id="pp-assign">📍 Im Plan zuordnen</button>${pp.planPos ? '<button class="btn" id="pp-unassign">Zuordnung lösen</button>' : ''}<button class="btn danger" id="pp-del">Löschen</button></div>`, { title: 'Passpunkt P' + pp.n });
+  if (pp.hasPhoto) {
+    DB.getBlob('pp:' + pp.id).then(b => { if (!b) return; const u = URL.createObjectURL(b); w.querySelector('#pp-img').src = u; w._cleanups.push(() => setTimeout(() => URL.revokeObjectURL(u), 400)); });
+    w.querySelector('.ph-img').onclick = () => showFullImage('pp:' + pp.id);
+  }
+  mountNotes(w.querySelector('.notes'), pp, 'pps', w);
+  w.querySelector('#pp-act').onchange = e => { pp.active = e.target.checked; DB.put('pps', pp); computeGeoref(); };
+  w.querySelector('#pp-assign').onclick = () => {
+    if (!S.mosaic) { toast('Erst ein Drohnenbild oder einen Plan laden (Tab Plan → Bilder).', 4000); return; }
+    Sheet.closeAll(); go('plan'); Plan.setMode('assign', pp.id);
+  };
+  const un = w.querySelector('#pp-unassign'); if (un) un.onclick = () => { pp.planPos = null; DB.put('pps', pp); computeGeoref(); Sheet.close(w); };
+  w.querySelector('#pp-del').onclick = async () => {
+    if (!await confirmDlg('Passpunkt P' + pp.n + ' löschen?', 'Löschen', true)) return;
+    pp._deleted = true; await deletePP(pp); Sheet.close(w); renderTop();
+  };
+  w._cleanups.push(() => { if (S.view === 'plan') Plan.render(); else if (S.view === 'list') renderList(); });
+}
+
+/* ===================== Zoom-/Pan-Ansicht ===================== */
+class Viewer {
+  constructor(canvas, { draw, onTap }) {
+    this.cv = canvas; this.ctx = canvas.getContext('2d'); this.s = 1; this.ox = 0; this.oy = 0;
+    this.draw = draw; this.onTap = onTap; this.ptrs = new Map(); this.tap = null; this.onChange = null;
+    this._bind(); this.resize();
+    if (window.ResizeObserver) { this._ro = new ResizeObserver(() => { if (!this.cv.isConnected) { this._ro.disconnect(); return; } this.resize(); }); this._ro.observe(canvas); }
+  }
+  resize() {
+    const r = this.cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!r.width || !r.height) return;
+    if (this.w && this.h && (Math.abs(r.width - this.w) > 0.5 || Math.abs(r.height - this.h) > 0.5)) { this.ox += (r.width - this.w) / 2; this.oy += (r.height - this.h) / 2; }
+    this.dpr = dpr; this.w = r.width; this.h = r.height;
+    this.cv.width = Math.max(1, Math.round(r.width * dpr)); this.cv.height = Math.max(1, Math.round(r.height * dpr));
+    this.render();
+  }
+  toScreen(p) { return { x: p.x * this.s + this.ox, y: p.y * this.s + this.oy }; }
+  toWorld(x, y) { return { x: (x - this.ox) / this.s, y: (y - this.oy) / this.s }; }
+  fit(b, pad = 36) {
+    if (!b || !this.w) return;
+    const bw = Math.max(b.maxx - b.minx, 1e-6), bh = Math.max(b.maxy - b.miny, 1e-6);
+    this.s = Math.min((this.w - 2 * pad) / bw, (this.h - 2 * pad) / bh);
+    if (!(this.s > 0)) this.s = 1;
+    this.ox = (this.w - bw * this.s) / 2 - b.minx * this.s; this.oy = (this.h - bh * this.s) / 2 - b.miny * this.s;
+    this.render();
+  }
+  zoomAt(x, y, k) { const w = this.toWorld(x, y); this.s *= k; this.ox = x - w.x * this.s; this.oy = y - w.y * this.s; this.render(); }
+  render() {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => {
+      this._raf = null;
+      const c = this.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.cv.width, this.cv.height);
+      c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      try { this.draw(c, this); } catch (e) { console.error(e); }
+      if (this.onChange) this.onChange(this);
+    });
+  }
+  worldT(c) { c.setTransform(this.dpr * this.s, 0, 0, this.dpr * this.s, this.dpr * this.ox, this.dpr * this.oy); }
+  screenT(c) { c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); }
+  _pos(e) { const r = this.cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  _bind() {
+    const cv = this.cv;
+    cv.addEventListener('pointerdown', e => {
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { }
+      const p = this._pos(e); this.ptrs.set(e.pointerId, p);
+      this.tap = this.ptrs.size === 1 ? { x: p.x, y: p.y, t: Date.now(), moved: false } : null;
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!this.ptrs.has(e.pointerId)) return;
+      const prev = this.ptrs.get(e.pointerId), cur = this._pos(e);
+      if (this.ptrs.size === 1) {
+        this.ox += cur.x - prev.x; this.oy += cur.y - prev.y;
+        if (this.tap && Math.hypot(cur.x - this.tap.x, cur.y - this.tap.y) > 8) this.tap.moved = true;
+      } else if (this.ptrs.size === 2) {
+        const other = [...this.ptrs.entries()].find(([id]) => id !== e.pointerId)[1];
+        const d0 = Math.hypot(prev.x - other.x, prev.y - other.y), d1 = Math.hypot(cur.x - other.x, cur.y - other.y);
+        const m0 = { x: (prev.x + other.x) / 2, y: (prev.y + other.y) / 2 }, m1 = { x: (cur.x + other.x) / 2, y: (cur.y + other.y) / 2 };
+        if (d0 > 0) { const w = this.toWorld(m0.x, m0.y); this.s *= d1 / d0; this.ox = m1.x - w.x * this.s; this.oy = m1.y - w.y * this.s; }
+      }
+      this.ptrs.set(e.pointerId, cur); this.render();
+    });
+    const up = e => {
+      if (!this.ptrs.has(e.pointerId)) return;
+      this.ptrs.delete(e.pointerId);
+      if (this.tap && !this.tap.moved && Date.now() - this.tap.t < 600 && this.ptrs.size === 0 && this.onTap) this.onTap(this.toWorld(this.tap.x, this.tap.y), { x: this.tap.x, y: this.tap.y });
+      if (this.ptrs.size === 0) this.tap = null;
+    };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', e => { this.ptrs.delete(e.pointerId); this.tap = null; });
+    cv.addEventListener('wheel', e => { e.preventDefault(); const p = this._pos(e); this.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  }
+}
+/* ---------- Zeichenhelfer (Bildschirmkoordinaten) ---------- */
+function drawArrow(c, x, y, ang, L0, L1, col = '#111', lw = 2.5) {
+  const ux = Math.cos(ang), uy = Math.sin(ang);
+  const ax = x + ux * L0, ay = y + uy * L0, bx = x + ux * L1, by = y + uy * L1;
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+  c.beginPath(); c.moveTo(bx + ux * 7, by + uy * 7); c.lineTo(bx - uy * 5, by + ux * 5); c.lineTo(bx + uy * 5, by - ux * 5); c.closePath(); c.fill();
+}
+function drawPhotoMarker(c, q, ang, ph, sel) {
+  if (ang != null) { drawArrow(c, q.x, q.y, ang, 11, 30, '#fff', 5); drawArrow(c, q.x, q.y, ang, 11, 30, '#111', 2.4); }
+  if (sel) { c.beginPath(); c.arc(q.x, q.y, 16, 0, 7); c.strokeStyle = '#f2b705'; c.lineWidth = 4; c.stroke(); }
+  c.beginPath(); c.arc(q.x, q.y, 11, 0, 7); c.fillStyle = catColor(ph.cat); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#fff'; c.font = `800 ${ph.n > 99 ? 9 : 11}px -apple-system,system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(ph.n, q.x, q.y + 0.5);
+}
+function drawPPMarker(c, q, pp, solid, sel) {
+  c.beginPath(); c.moveTo(q.x, q.y - 12); c.lineTo(q.x + 10.5, q.y + 7); c.lineTo(q.x - 10.5, q.y + 7); c.closePath();
+  c.fillStyle = solid ? '#1d4ed8' : 'rgba(255,255,255,.85)'; c.fill(); c.strokeStyle = solid ? '#fff' : '#1d4ed8'; c.lineWidth = 2; c.setLineDash(solid ? [] : [3, 2]); c.stroke(); c.setLineDash([]);
+  if (sel) { c.beginPath(); c.arc(q.x, q.y, 18, 0, 7); c.strokeStyle = '#f2b705'; c.lineWidth = 4; c.stroke(); }
+  c.font = '800 12px -apple-system,system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.lineWidth = 3; c.strokeStyle = '#fff'; c.strokeText('P' + pp.n, q.x + 12, q.y - 8); c.fillStyle = '#1d4ed8'; c.fillText('P' + pp.n, q.x + 12, q.y - 8);
+}
+function niceStep(minWorld) { const st = [0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]; return st.find(s => s >= minWorld) || 1000; }
+function drawScaleNorth(c, v, mPerUnit, north) {
+  const y = v.h - 18;
+  if (mPerUnit) {
+    const pxPerM = v.s / mPerUnit, L = niceStep(70 / pxPerM), len = L * pxPerM;
+    c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(8, y - 18, len + 56, 28);
+    c.fillStyle = '#111'; c.fillRect(16, y - 2, len, 4);
+    c.font = '700 11px -apple-system,system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(fmtNum(L, L < 1 ? 1 : 0) + ' m', 20 + len, y + 3);
+  }
+  if (north) {
+    const cx = v.w - 30, cy = v.h - 92, a = Math.atan2(north.y, north.x);
+    c.beginPath(); c.arc(cx, cy, 20, 0, 7); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill();
+    c.save(); c.translate(cx, cy); c.rotate(a + Math.PI / 2);
+    c.beginPath(); c.moveTo(0, -15); c.lineTo(7, 9); c.lineTo(0, 4); c.lineTo(-7, 9); c.closePath(); c.fillStyle = '#b91c1c'; c.fill(); c.restore();
+    c.fillStyle = '#111'; c.font = '800 11px -apple-system,system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('N', cx + north.x * 30, cy + north.y * 30);
+  }
+}
+
+/* ===================== Plan-Ansicht ===================== */
+const Plan = {
+  space: 'plan', mode: 'view', selPP: null, placeId: null, placeStep: 0, viewer: null, saved: {}, sel: null,
+  curSpace() { return (this.space === 'plan' && S.mosaic) ? 'plan' : 'sketch'; },
+  bounds() {
+    const sp = this.curSpace();
+    if (sp === 'plan') { const m = S.mosaic; return { minx: m.minx, miny: m.miny, maxx: m.maxx, maxy: m.maxy }; }
+    const pts = [];
+    S.track.pts.forEach(p => pts.push(sk(p)));
+    S.photos.forEach(p => pts.push(photoPos(p, 'sketch'))); S.pps.forEach(p => pts.push(ppPos(p, 'sketch')));
+    if (Sensors.last && S.project.origin) pts.push(sk(Sensors.last));
+    const b = bbox(pts); return b ? padB(b, 12) : { minx: -50, miny: -50, maxx: 50, maxy: 50 };
+  },
+  setMode(m, arg) {
+    this.mode = m;
+    if (m === 'assign') { this.selPP = arg || this.selPP; this.space = 'plan'; }
+    if (m === 'place') { this.placeId = arg; this.placeStep = 0; this.space = 'plan'; }
+    if (S.view === 'plan') this.render();
+  },
+  render() {
+    const m = $('#main'), hasPlan = !!S.mosaic;
+    if (!hasPlan && this.mode !== 'view') this.mode = 'view';
+    m.innerHTML = `<div class="planview">
+      <div class="plan-toolbar">
+        <div class="seg"><button data-s="plan" ${hasPlan ? '' : 'disabled'}>Plan</button><button data-s="sketch">Skizze</button></div>
+        <button class="btn sm" id="pl-drones">🛩 Bilder${S.drones.length ? ' (' + S.drones.length + ')' : ''}</button>
+        <button class="btn sm ${this.mode === 'assign' ? 'on' : ''}" id="pl-assign" ${hasPlan && S.pps.length ? '' : 'disabled'}>📍 Passpunkte</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="pl-cv"></canvas>
+        <div class="georef-badge" id="pl-badge"></div>
+        <div class="zoom-btns"><button id="z-in" aria-label="Vergrößern">+</button><button id="z-out" aria-label="Verkleinern">−</button><button id="z-fit" aria-label="Einpassen">⤢</button></div>
+        <div class="empty-msg hidden" id="pl-empty"></div>
+        <div class="mode-panel hidden" id="pl-panel"></div>
+      </div></div>`;
+    const sp = this.curSpace();
+    $$('.seg button', m).forEach(b => { b.classList.toggle('on', b.dataset.s === sp); b.onclick = () => { this.space = b.dataset.s; if (this.space === 'sketch') this.mode = 'view'; this.render(); }; });
+    $('#pl-drones').onclick = () => openDroneSheet();
+    $('#pl-assign').onclick = () => this.setMode(this.mode === 'assign' ? 'view' : 'assign');
+    const v = this.viewer = new Viewer($('#pl-cv'), { draw: (c, vv) => this.draw(c, vv), onTap: (w, s) => this.tap(w, s) });
+    v.onChange = vv => { this.saved[this.curSpace()] = { s: vv.s, ox: vv.ox, oy: vv.oy }; };
+    const sv = this.saved[sp];
+    if (sv) { v.s = sv.s; v.ox = sv.ox; v.oy = sv.oy; v.render(); } else v.fit(this.bounds());
+    $('#z-in').onclick = () => v.zoomAt(v.w / 2, v.h / 2, 1.5);
+    $('#z-out').onclick = () => v.zoomAt(v.w / 2, v.h / 2, 1 / 1.5);
+    $('#z-fit').onclick = () => v.fit(this.bounds());
+    this.updateBadge(); this.renderPanel(); this.updateEmpty();
+    if (this.mode === 'assign') this.focusPP();
+  },
+  updateBadge() {
+    const b = $('#pl-badge'); if (!b) return;
+    if (this.curSpace() === 'plan') {
+      const g = S.georef;
+      b.innerHTML = g ? `✓ Eingepasst: ${g.n} Passpunkte${g.n > 2 ? ' · RMS ' + fmtNum(g.rms, 2) + ' m' : ''}${g.drift ? ' · Drift korr.' : ''}`
+        : `<span class="warn">Nicht eingepasst</span> – ${S.pps.length < 2 ? 'mind. 2 Passpunkte nötig' : 'Passpunkte im Plan zuordnen'}`;
+    } else b.innerHTML = `GPS-Skizze · Norden oben · ${S.photos.filter(p => p.gps).length} Fotos mit GPS`;
+  },
+  updateEmpty() {
+    const e = $('#pl-empty'); if (!e) return;
+    const sp = this.curSpace(); let msg = '';
+    if (sp === 'sketch' && !S.project.origin) msg = 'Noch keine GPS-Daten. Starte im Tab „Begehung“ die Begehung.';
+    if (sp === 'sketch' && !S.mosaic && S.project.origin && this.space === 'plan') msg = '';
+    e.innerHTML = msg; e.classList.toggle('hidden', !msg);
+  },
+  draw(c, v) {
+    const sp = this.curSpace();
+    if (sp === 'plan') {
+      const m = S.mosaic; v.worldT(c); c.imageSmoothingEnabled = true;
+      c.drawImage(m.canvas, m.minx, m.miny, m.canvas.width / m.f, m.canvas.height / m.f); v.screenT(c);
+    } else {
+      const step = niceStep(46 / v.s), a = v.toWorld(0, 0), b = v.toWorld(v.w, v.h);
+      c.strokeStyle = 'rgba(15,23,42,.09)'; c.lineWidth = 1; c.beginPath();
+      for (let x = Math.floor(a.x / step) * step; x <= b.x; x += step) { const X = Math.round(v.toScreen({ x, y: 0 }).x) + 0.5; c.moveTo(X, 0); c.lineTo(X, v.h); }
+      for (let y = Math.floor(a.y / step) * step; y <= b.y; y += step) { const Y = Math.round(v.toScreen({ x: 0, y }).y) + 0.5; c.moveTo(0, Y); c.lineTo(v.w, Y); }
+      c.stroke();
+    }
+    const P = q => q ? v.toScreen(q) : null;
+    const gp = (g, t) => sp === 'plan' ? gpsToPlan(g, t) : sk(g);
+    if (S.track.pts.length > 1 && (sp === 'sketch' || S.georef)) {
+      c.strokeStyle = 'rgba(29,78,216,.6)'; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); let st = false;
+      for (const p of S.track.pts) { const q = P(gp(p, p.t)); if (!q) continue; st ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); st = true; }
+      c.stroke(); c.setLineDash([]);
+    }
+    for (const pp of S.pps) {
+      const sel = this.mode === 'assign' && pp.id === this.selPP;
+      if (sp === 'plan') {
+        const g = S.georef ? gpsToPlan(pp.gps, pp.t) : null, a = pp.planPos;
+        if (a && g) { const A = P(a), G = P(g); c.strokeStyle = 'rgba(29,78,216,.8)'; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(G.x, G.y); c.lineTo(A.x, A.y); c.stroke(); c.setLineDash([]); }
+        if (a) drawPPMarker(c, P(a), pp, true, sel); else if (g) drawPPMarker(c, P(g), pp, false, sel);
+      } else { const q = P(sk(pp.gps)); if (q) drawPPMarker(c, q, pp, true, false); }
+    }
+    if (this.mode === 'place' && sp === 'plan') {
+      const ph = S.photos.find(x => x.id === this.placeId);
+      const g = ph && S.georef ? gpsToPlan(ph.gps, ph.t) : null;
+      if (g) { const q = P(g), r = (ph.gps.acc || 3) * S.georef.s * v.s; c.beginPath(); c.arc(q.x, q.y, Math.max(r, 6), 0, 7); c.fillStyle = 'rgba(234,88,12,.12)'; c.fill(); c.strokeStyle = 'rgba(234,88,12,.8)'; c.setLineDash([4, 3]); c.lineWidth = 1.5; c.stroke(); c.setLineDash([]); }
+    }
+    for (const ph of S.photos) {
+      const p0 = photoPos(ph, sp); if (!p0) continue;
+      const q = P(p0), ang = photoDir(ph, sp, p0);
+      if (sp === 'plan' && ph.target) {
+        const t = P(ph.target); c.strokeStyle = '#111'; c.lineWidth = 1.6; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(t.x, t.y); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = catColor(ph.cat); c.lineWidth = 3; c.beginPath(); c.moveTo(t.x - 7, t.y - 7); c.lineTo(t.x + 7, t.y + 7); c.moveTo(t.x + 7, t.y - 7); c.lineTo(t.x - 7, t.y + 7); c.stroke();
+      }
+      drawPhotoMarker(c, q, ph.target && sp === 'plan' ? null : ang, ph, this.placeId === ph.id && this.mode === 'place');
+    }
+    if (Walk.active && Sensors.last && Date.now() - Sensors.last.t < 30000) {
+      const f = Sensors.last, p = gp(f, Date.now());
+      if (p) {
+        const q = P(p), r = f.acc * (sp === 'plan' ? S.georef.s : 1) * v.s;
+        c.beginPath(); c.arc(q.x, q.y, Math.max(r, 8), 0, 7); c.fillStyle = 'rgba(29,78,216,.12)'; c.fill();
+        c.beginPath(); c.arc(q.x, q.y, 7, 0, 7); c.fillStyle = '#1d4ed8'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
+      }
+    }
+    drawScaleNorth(c, v, sp === 'sketch' ? 1 : (S.georef ? 1 / S.georef.s : null), northVec(sp));
+  },
+  hitTest(scr) {
+    const sp = this.curSpace(); let best = null, bd = 24;
+    for (const ph of S.photos) { const p = photoPos(ph, sp); if (!p) continue; const q = this.viewer.toScreen(p), d = Math.hypot(q.x - scr.x, q.y - scr.y); if (d < bd) { bd = d; best = { type: 'ph', rec: ph }; } }
+    for (const pp of S.pps) { const p = ppPos(pp, sp); if (!p) continue; const q = this.viewer.toScreen(p), d = Math.hypot(q.x - scr.x, q.y - scr.y); if (d < bd) { bd = d; best = { type: 'pp', rec: pp }; } }
+    return best;
+  },
+  tap(w, scr) {
+    const sp = this.curSpace();
+    if (this.mode === 'assign' && sp === 'plan') {
+      const pp = S.pps.find(p => p.id === this.selPP); if (!pp) { toast('Wähle zuerst einen Passpunkt'); return; }
+      pp.planPos = { x: w.x, y: w.y }; DB.put('pps', pp); computeGeoref();
+      const next = S.pps.find(p => !p.planPos && p.active !== false);
+      if (next) this.selPP = next.id;
+      this.renderPanel(); this.updateBadge(); if (next) this.focusPP(); this.viewer.render(); return;
+    }
+    if (this.mode === 'place' && sp === 'plan') {
+      const ph = S.photos.find(p => p.id === this.placeId); if (!ph) return;
+      if (this.placeStep === 0) { ph.manualPos = { x: w.x, y: w.y }; ph.target = null; this.placeStep = 1; }
+      else { ph.target = { x: w.x, y: w.y }; this.placeStep = 2; }
+      DB.put('photos', ph);
+      if (this.placeStep === 2) { toast('Foto ' + ph.n + ' platziert'); this.mode = 'view'; this.placeId = null; }
+      this.renderPanel(); this.viewer.render(); return;
+    }
+    const hit = this.hitTest(scr);
+    if (hit) hit.type === 'ph' ? openPhotoSheet(hit.rec) : openPPSheet(hit.rec);
+  },
+  /* gewählten Passpunkt (ungefähre Lage aus GPS) in den sichtbaren Bereich über dem Panel holen */
+  focusPP() {
+    const pp = S.pps.find(x => x.id === this.selPP), v = this.viewer; if (!pp || !v) return;
+    const q = pp.planPos || gpsToPlan(pp.gps, pp.t); if (!q) return;
+    const panel = $('#pl-panel'), ph = panel && !panel.classList.contains('hidden') ? panel.offsetHeight + 16 : 0;
+    const sc = v.toScreen(q), top = 60, bottom = v.h - ph - 20;
+    if (sc.x > 30 && sc.x < v.w - 60 && sc.y > top && sc.y < bottom) return;
+    v.ox += v.w / 2 - sc.x; v.oy += (top + Math.max(top + 40, bottom)) / 2 - sc.y; v.render();
+  },
+  renderPanel() {
+    const p = $('#pl-panel'); if (!p) return;
+    const ab = $('#pl-assign'); if (ab) ab.classList.toggle('on', this.mode === 'assign');
+    if (this.mode === 'assign' && S.mosaic) {
+      if (!S.pps.find(x => x.id === this.selPP)) this.selPP = (S.pps.find(x => !x.planPos) || S.pps[0])?.id;
+      const sel = S.pps.find(x => x.id === this.selPP), g = S.georef;
+      p.innerHTML = `<div class="row gap"><div class="mp-title grow">Passpunkte zuordnen</div><button class="btn sm primary" data-a="done">Fertig</button></div>
+        <div class="chips">${S.pps.map(x => `<button class="ppchip ${x.planPos ? 'done' : ''} ${x.id === this.selPP ? 'sel' : ''}" data-pp="${x.id}">P${x.n}${x.active === false ? ' (aus)' : ''}</button>`).join('')}</div>
+        ${sel ? `<div class="row gap"><button class="thumb" style="width:52px;height:52px" data-a="ppopen">${sel.hasPhoto ? `<img data-th="ppth:${sel.id}" alt="">` : ''}<span class="no">P${sel.n}</span></button>
+          <div class="grow small"><b>P${sel.n}</b> · ${fmtTime(sel.t)}${sel.audio?.length ? ' · 🎤 ' + sel.audio.length : ''} · ${esc(sel.note || '(ohne Beschreibung)')}<br>👉 Stelle von <b>P${sel.n}</b> im Bild antippen${sel.planPos ? ' (erneut tippen = verschieben)' : ''}.</div>
+          ${sel.planPos ? '<button class="btn sm" data-a="unassign">Lösen</button>' : ''}</div>` : ''}
+        ${g ? (g.n > 2 ? `<div class="small" style="margin-top:6px">Restklaffungen: ${[...g.res].sort((a, b) => a.n - b.n).map(r => `P${r.n} <b class="${r.m > 3 ? 'bad' : r.m > 1.5 ? 'warn' : 'ok'}">${fmtNum(r.m, 1)}</b>`).join(' · ')} m · <b>RMS ${fmtNum(g.rms, 2)} m</b></div>`
+          : '<div class="small muted" style="margin-top:6px">2 Punkte: eindeutig, aber ohne Kontrolle. Ab 3 Punkten gibt es Restklaffungen und Driftkorrektur.</div>') : ''}`;
+      p.classList.remove('hidden');
+      $$('[data-pp]', p).forEach(b => b.onclick = () => { this.selPP = b.dataset.pp; this.renderPanel(); this.focusPP(); this.viewer.render(); });
+      p.querySelector('[data-a=done]').onclick = () => { this.mode = 'view'; this.renderPanel(); this.viewer.render(); };
+      const po = p.querySelector('[data-a=ppopen]'); if (po) po.onclick = () => openPPSheet(sel);
+      const un = p.querySelector('[data-a=unassign]'); if (un) un.onclick = () => { sel.planPos = null; DB.put('pps', sel); computeGeoref(); this.renderPanel(); this.updateBadge(); this.viewer.render(); };
+      fillThumbs(p);
+    } else if (this.mode === 'place' && S.mosaic) {
+      const ph = S.photos.find(x => x.id === this.placeId);
+      if (!ph) { this.mode = 'view'; p.classList.add('hidden'); return; }
+      p.innerHTML = `<div class="row gap"><button class="thumb" style="width:56px;height:56px" data-a="photo"><img data-th="th:${ph.id}" alt=""><span class="no">${ph.n}</span></button><div class="mp-title grow">Foto ${ph.n} platzieren</div><button class="btn sm" data-a="cancel">Fertig</button></div>
+        <div class="small" style="margin-top:6px">${this.placeStep === 0 ? '<b>1/2</b> – Tippe die Stelle an, <b>von der aus</b> du fotografiert hast.' : '<b>2/2</b> – Tippe die <b>Schadensstelle</b> an (optional). Daraus ergibt sich die Blickrichtung.'}</div>
+        <div class="row gap wrap" style="margin-top:8px">${this.placeStep === 1 ? '<button class="btn sm" data-a="skip">Ohne Schadensstelle</button>' : ''}${ph.gps ? '<button class="btn sm" data-a="gps">GPS-Position verwenden</button>' : ''}</div>`;
+      p.classList.remove('hidden');
+      p.querySelector('[data-a=photo]').onclick = () => showFullImage('img:' + ph.id);
+      p.querySelector('[data-a=cancel]').onclick = () => { this.mode = 'view'; this.placeId = null; this.renderPanel(); this.viewer.render(); };
+      const sk2 = p.querySelector('[data-a=skip]'); if (sk2) sk2.onclick = () => { this.mode = 'view'; this.placeId = null; toast('Foto ' + ph.n + ' platziert'); this.renderPanel(); this.viewer.render(); };
+      const gb = p.querySelector('[data-a=gps]'); if (gb) gb.onclick = () => { ph.manualPos = null; ph.target = null; DB.put('photos', ph); this.mode = 'view'; this.placeId = null; toast('GPS-Position wird verwendet'); this.renderPanel(); this.viewer.render(); };
+      fillThumbs(p);
+    } else { p.classList.add('hidden'); p.innerHTML = ''; }
+  },
+};
+
+/* ---------- Drohnenbilder / Plan verwalten ---------- */
+function openDroneSheet() {
+  const w = Sheet.open(`<p class="small muted" style="margin-top:0">Senkrecht aufgenommene Drohnenfotos laden (Kamera 90° nach unten). Das erste Bild ist die <b>Basis</b>. Weitere Bilder verknüpfst du über 2–4 gemeinsame Punkte im Überlappungsbereich. Alternativ kann ein Dachplan (PDF/Bild) die Basis sein.</p>
+    <div class="row gap wrap"><button class="btn primary" id="dr-add">➕ Drohnenbilder laden</button><button class="btn" id="dr-plan">📄 Plan (PDF/Bild)</button></div>
+    <div id="dr-list" style="margin-top:8px"></div>`, { title: 'Drohnenbilder / Plan' });
+  const list = () => {
+    const el = w.querySelector('#dr-list');
+    el.innerHTML = S.drones.length ? S.drones.map(d => `<div class="list-row" data-id="${d.id}"><div class="thumb"><img data-th="drth:${d.id}" alt=""></div>
+      <div class="info"><div class="t1">${d.base ? '⭐ Basis' : 'Bild ' + (d.order + 1)}</div><div class="t2">${esc(d.name)} · ${d.w}×${d.h}</div>
+      <div class="t3">${d.base ? 'Bezugssystem des Plans' : d.M ? `<span class="badge green">verknüpft</span>${d.ttype || ''} · ${d.pairs.length} Punkte` : '<span class="badge red">nicht verknüpft</span>'}</div>
+      <div class="row gap wrap" style="margin-top:6px">${!d.base ? `<button class="btn sm" data-a="link">${d.M ? 'Neu verknüpfen' : '🔗 Verknüpfen'}</button>` : ''}${!d.base && d.M ? '<button class="btn sm" data-a="base">Als Basis</button>' : ''}<button class="btn sm danger" data-a="del">Löschen</button></div></div></div>`).join('')
+      : '<p class="muted small">Noch keine Bilder geladen.</p>';
+    $$('.list-row', el).forEach(row => {
+      const d = S.drones.find(x => x.id === row.dataset.id);
+      const b1 = row.querySelector('[data-a=link]'); if (b1) b1.onclick = () => openLinkSheet(d, list);
+      const b2 = row.querySelector('[data-a=base]'); if (b2) b2.onclick = async () => { await setBase(d); toast('Neue Basis gesetzt'); list(); Plan.saved = {}; if (S.view === 'plan') Plan.render(); };
+      row.querySelector('[data-a=del]').onclick = async () => {
+        const warn = d.base && !S.drones.some(x => x.id !== d.id && x.M) && (S.pps.some(p => p.planPos) || S.photos.some(p => p.manualPos)) ? ' Achtung: Zuordnungen im Plan gehen verloren.' : '';
+        if (!await confirmDlg('Bild löschen?' + warn, 'Löschen', true)) return;
+        await deleteDrone(d); list(); Plan.saved = {}; if (S.view === 'plan') Plan.render();
+      };
+    });
+    fillThumbs(el);
+  };
+  list();
+  w.querySelector('#dr-add').onclick = async () => {
+    const files = await pickFiles('image/*', true); if (!files.length) return;
+    try { await importDroneFiles(files); } catch (e) { toast(e.message, 4000); }
+    list(); Plan.saved = {}; if (S.view === 'plan') Plan.render();
+    const un = S.drones.find(d => !d.M); if (un && S.drones.some(d => d.base)) toast('Neue Bilder jetzt verknüpfen (🔗).', 3500);
+  };
+  w.querySelector('#dr-plan').onclick = async () => {
+    const files = await pickFiles('application/pdf,image/*'); if (!files.length) return;
+    try { await importPlanFile(files[0]); } catch (e) { console.error(e); toast(e.message, 5000); }
+    list(); Plan.saved = {}; if (S.view === 'plan') Plan.render();
+  };
+}
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+    s.onerror = () => rej(new Error('PDF-Funktion braucht Internet (pdf.js konnte nicht geladen werden).'));
+    document.head.appendChild(s);
+  });
+}
+async function importPlanFile(file) {
+  if (!/pdf/i.test(file.type) && !/\.pdf$/i.test(file.name)) return importDroneFiles([file]);
+  toast('PDF wird gelesen …', 5000);
+  await loadPdfJs();
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  let pg = 1;
+  if (pdf.numPages > 1) { const v = await promptDlg('Welche Seite? (1–' + pdf.numPages + ')', '1', 'number'); if (v == null) return; pg = clamp(parseInt(v) || 1, 1, pdf.numPages); }
+  const page = await pdf.getPage(pg), vp0 = page.getViewport({ scale: 1 });
+  const lim = isCoarse() ? 4096 : 6000, sc = Math.min(lim / Math.max(vp0.width, vp0.height), 10), vp = page.getViewport({ scale: sc });
+  const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.9));
+  await importDroneFiles([new File([blob], file.name.replace(/\.pdf$/i, '') + '_S' + pg + '.jpg', { type: 'image/jpeg' })]);
+}
+/* ---------- Bild über Punktpaare mit dem Plan verknüpfen ---------- */
+async function openLinkSheet(d, onDone) {
+  if (!S.mosaic) { toast('Erst ein Basisbild laden'); return; }
+  const w = Sheet.open(`<div class="linkview"><div class="linkpanes">
+      <div class="linkpane"><canvas id="lk-a"></canvas><span class="lbl">Neues Bild</span></div>
+      <div class="linkpane"><canvas id="lk-b"></canvas><span class="lbl">Plan</span></div></div>
+    <div class="linkbar"><div class="info" id="lk-info"></div>
+      <select id="lk-type"><option value="auto">Auto</option><option value="sim">Ähnlichkeit</option><option value="aff">Affin</option><option value="hom">Projektiv</option></select>
+      <button class="btn sm" id="lk-undo">↶ Punkt</button><button class="btn sm" id="lk-clear">Alle</button><button class="btn primary sm" id="lk-ok" disabled>Übernehmen</button></div></div>`, { title: 'Bild verknüpfen: ' + esc(d.name), cls: 'full' });
+  const img = await loadImg(await DB.getBlob('dr:' + d.id));
+  const pairs = (d.pairs || []).map(p => ({ a: { x: p.ix, y: p.iy }, b: { x: p.px, y: p.py } }));
+  let fit = null;
+  const sel = w.querySelector('#lk-type'), info = w.querySelector('#lk-info'), ok = w.querySelector('#lk-ok');
+  const drawPairs = (c, v, side) => pairs.forEach((p, i) => {
+    const pt = p[side]; if (!pt) return; const q = v.toScreen(pt), done = p.a && p.b;
+    c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(q.x, q.y, 10, 0, 7); c.stroke();
+    c.strokeStyle = done ? '#ea580c' : '#f2b705'; c.lineWidth = 2.5; c.beginPath(); c.arc(q.x, q.y, 10, 0, 7); c.moveTo(q.x - 16, q.y); c.lineTo(q.x + 16, q.y); c.moveTo(q.x, q.y - 16); c.lineTo(q.x, q.y + 16); c.stroke();
+    c.font = '800 13px -apple-system,system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = '#fff'; c.strokeText(i + 1, q.x + 13, q.y - 12); c.fillStyle = '#111'; c.fillText(i + 1, q.x + 13, q.y - 12);
+  });
+  const va = new Viewer(w.querySelector('#lk-a'), { draw: (c, v) => { v.worldT(c); c.drawImage(img, 0, 0); v.screenT(c); drawPairs(c, v, 'a'); }, onTap: wp => tapSide('a', wp) });
+  const vb = new Viewer(w.querySelector('#lk-b'), {
+    draw: (c, v) => {
+      const m = S.mosaic; v.worldT(c); c.drawImage(m.canvas, m.minx, m.miny, m.canvas.width / m.f, m.canvas.height / m.f);
+      if (fit) { c.save(); c.globalAlpha = 0.45; drawHomography(c, img, fit.H, d.w, d.h); c.restore(); }
+      v.screenT(c);
+      if (fit) { const cs = [{ x: 0, y: 0 }, { x: d.w, y: 0 }, { x: d.w, y: d.h }, { x: 0, y: d.h }].map(p => v.toScreen(hApply(fit.H, p))); c.strokeStyle = '#ea580c'; c.lineWidth = 2; c.beginPath(); cs.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.stroke(); }
+      drawPairs(c, v, 'b');
+    }, onTap: wp => tapSide('b', wp)
+  });
+  window.__lk = { va, vb };
+  const tapSide = (side, wp) => { let cur = pairs[pairs.length - 1]; if (!cur || (cur.a && cur.b)) { cur = { a: null, b: null }; pairs.push(cur); } cur[side] = { x: wp.x, y: wp.y }; update(); };
+  const update = () => {
+    const done = pairs.filter(p => p.a && p.b), last = pairs[pairs.length - 1];
+    fit = done.length >= 2 ? fitTransform(done.map(p => p.a), done.map(p => p.b), sel.value, d.w, d.h) : null;
+    let hint;
+    if (last && !(last.a && last.b)) hint = last.a ? `👉 Punkt ${pairs.length}: jetzt dieselbe Stelle im <b>Plan</b> antippen.` : `👉 Punkt ${pairs.length}: jetzt dieselbe Stelle im <b>neuen Bild</b> antippen.`;
+    else hint = `👉 Tippe einen markanten Punkt im <b>neuen Bild</b> an (z. B. Ecke einer Lichtkuppel), dann denselben im <b>Plan</b>. ${done.length < 4 ? 'Empfohlen: 4 Punkte, weit verteilt.' : ''}`;
+    info.innerHTML = hint + (fit ? `<br><span class="ok">${done.length} Punktpaare · ${fit.label} · Restfehler ${fmtNum(fit.rms, 1)} px</span>` : '');
+    ok.disabled = !fit; va.render(); vb.render();
+  };
+  sel.onchange = update;
+  w.querySelector('#lk-undo').onclick = () => { const last = pairs[pairs.length - 1]; if (!last) return; if (last.b && last.a) last.b = null; else pairs.pop(); update(); };
+  w.querySelector('#lk-clear').onclick = () => { pairs.length = 0; update(); };
+  ok.onclick = async () => {
+    const done = pairs.filter(p => p.a && p.b);
+    d.M = fit.H; d.ttype = fit.label; d.pairs = done.map(p => ({ ix: p.a.x, iy: p.a.y, px: p.b.x, py: p.b.y }));
+    await DB.put('drones', d); await buildMosaic(); Sheet.close(w); Plan.saved = {};
+    toast('Bild verknüpft (' + fit.label + ')'); onDone && onDone(); if (S.view === 'plan') Plan.render();
+  };
+  w._cleanups.push(() => { if (img.close) img.close(); });
+  setTimeout(() => { va.resize(); vb.resize(); va.fit({ minx: 0, miny: 0, maxx: d.w, maxy: d.h }, 20); const m = S.mosaic; vb.fit({ minx: m.minx, miny: m.miny, maxx: m.maxx, maxy: m.maxy }, 20); update(); }, 260);
+}
+
+/* ===================== Projekte, Liste, Export ===================== */
+function renderTop() {
+  const t = $('#topbar .title');
+  t.innerHTML = S.project ? `<b>${esc(S.project.name)}</b><small>${esc(S.project.object || 'Flachdach')} · ${S.photos.length} Fotos · ${S.pps.length} Passpunkte</small>` : '<b>Dachschaden</b><small>Schadensverortung Flachdach</small>';
+  $$('#tabbar button').forEach(b => { b.disabled = !S.project; b.classList.toggle('on', b.dataset.v === S.view); });
+}
+async function renderProjects() {
+  const list = (await DB.all('projects')).sort((a, b) => b.created - a.created);
+  const counts = await Promise.all(list.map(p => DB.byPid('photos', p.id).then(x => x.length)));
+  $('#main').innerHTML = `<div class="pad"><h2>Projekte</h2>
+    <div class="row gap wrap"><button class="btn primary big" id="pj-new">➕ Neues Projekt</button><button class="btn big" id="pj-imp">⤓ Import (ZIP)</button></div>
+    <div id="pj-list" style="margin-top:10px">${list.map((p, i) => `<div class="list-row" data-id="${p.id}"><div class="info"><div class="t1">${esc(p.name)}${S.project?.id === p.id ? ' <span class="badge blue">offen</span>' : ''}</div><div class="t2">${esc(p.object || '')}${p.object ? ' · ' : ''}${fmtDate(p.created)} · ${counts[i]} Fotos</div></div><button class="icon-btn" data-del="${p.id}" title="Löschen">🗑</button></div>`).join('') || '<p class="muted">Noch keine Projekte.</p>'}</div>
+    <p class="small muted">Die Daten liegen nur auf diesem Gerät im Browser-Speicher. Sichere Projekte regelmäßig als ZIP (Tab Export) – damit kannst du sie auch am PC öffnen.</p></div>`;
+  $('#pj-new').onclick = newProjectDlg;
+  $('#pj-imp').onclick = async () => {
+    const f = await pickFiles('.zip,application/zip'); if (!f.length) return;
+    try { toast('Import läuft …', 8000); const pid = await importZip(f[0]); await openProject(pid); toast('Projekt importiert'); }
+    catch (e) { console.error(e); toast('Import fehlgeschlagen: ' + e.message, 5000); }
+  };
+  $$('#pj-list .list-row').forEach(r => r.onclick = async e => {
+    if (e.target.closest('[data-del]')) return;
+    await openProject(r.dataset.id);
+  });
+  $$('[data-del]').forEach(b => b.onclick = async () => {
+    const p = list.find(x => x.id === b.dataset.del);
+    if (!await confirmDlg(`Projekt „${p.name}“ mit allen Fotos endgültig löschen?`, 'Löschen', true)) return;
+    if (S.project?.id === p.id) { if (Walk.active) Walk.end(); S.project = null; }
+    await deleteProject(p.id); renderProjects(); renderTop();
+  });
+}
+async function openProject(pid) {
+  if (Walk.active) Walk.end();
+  Plan.saved = {}; Plan.mode = 'view';
+  if (await loadProject(pid)) { go('walk'); if (Sensors.last) ensureOrigin(Sensors.last); }
+}
+function newProjectDlg() {
+  let last = ''; try { last = localStorage.getItem('ds-author') || ''; } catch (e) { }
+  const w = Sheet.open(`<label class="f">Projektname</label><input type="text" id="np-name" placeholder="z. B. Halle 3 – Musterstraße 5">
+    <label class="f">Objekt / Adresse</label><input type="text" id="np-obj">
+    <label class="f">Bearbeiter</label><input type="text" id="np-auth" value="${esc(last)}">
+    <div style="height:14px"></div><button class="btn primary big full" id="np-ok">Anlegen</button>`, { title: 'Neues Projekt' });
+  w.querySelector('#np-ok').onclick = async () => {
+    const name = w.querySelector('#np-name').value.trim() || 'Flachdach ' + fmtDate(Date.now());
+    const author = w.querySelector('#np-auth').value.trim();
+    try { localStorage.setItem('ds-author', author); } catch (e) { }
+    const p = { id: uid(), name, object: w.querySelector('#np-obj').value.trim(), author, created: Date.now(), settings: withDefaults({}), origin: null };
+    await DB.put('projects', p); Sheet.close(w); await openProject(p.id);
+  };
+}
+async function renderList() {
+  const m = $('#main');
+  const phs = [...S.photos].sort((a, b) => b.n - a.n);
+  m.innerHTML = `<div class="pad"><h2>${S.photos.length} Fotos</h2><div id="ph-list">${phs.map(ph => `<div class="list-row" data-ph="${ph.id}"><div class="thumb"><img data-th="th:${ph.id}" alt=""><span class="no">${ph.n}</span>${ph.cat ? `<span class="dot" style="background:${catColor(ph.cat)}"></span>` : ''}</div>
+      <div class="info"><div class="t1">Foto ${ph.n}${ph.cat ? ' · ' + esc(ph.cat) : ''}</div><div class="t2">${fmtDT(ph.t)}</div><div class="t3">${esc(ph.note || '')}</div>
+      <div>${ph.gps ? `<span class="badge">GPS ±${fmtNum(ph.gps.acc, 0)} m</span>` : '<span class="badge red">ohne GPS</span>'}${ph.manualPos ? '<span class="badge green">manuell</span>' : S.georef && ph.gps ? '<span class="badge blue">eingepasst</span>' : ''}${ph.audio?.length ? `<span class="badge">🎤 ${ph.audio.length}</span>` : ''}</div></div></div>`).join('') || '<p class="muted">Noch keine Fotos.</p>'}</div>
+    <h2>${S.pps.length} Passpunkte</h2><div id="pp-list">${S.pps.map(pp => { const r = S.georef?.res.find(x => x.id === pp.id); return `<div class="list-row" data-pp="${pp.id}"><div class="thumb">${pp.hasPhoto ? `<img data-th="ppth:${pp.id}" alt="">` : ''}<span class="no">P${pp.n}</span></div>
+      <div class="info"><div class="t1">Passpunkt P${pp.n}${pp.active === false ? ' (deaktiviert)' : ''}</div><div class="t2">${fmtDT(pp.t)} · ±${fmtNum(pp.gps.acc, 1)} m · ${pp.gps.nfix} Mess.</div><div class="t3">${esc(pp.note || '')}</div>
+      <div>${pp.planPos ? '<span class="badge green">zugeordnet</span>' : '<span class="badge red">nicht zugeordnet</span>'}${r && S.georef.n > 2 ? `<span class="badge">Rest ${fmtNum(r.m, 2)} m</span>` : ''}${pp.audio?.length ? `<span class="badge">🎤 ${pp.audio.length}</span>` : ''}</div></div></div>`; }).join('') || '<p class="muted">Noch keine Passpunkte.</p>'}</div></div>`;
+  $$('[data-ph]', m).forEach(r => r.onclick = () => { const ph = S.photos.find(x => x.id === r.dataset.ph); if (ph) openPhotoSheet(ph); });
+  $$('[data-pp]', m).forEach(r => r.onclick = () => { const pp = S.pps.find(x => x.id === r.dataset.pp); if (pp) openPPSheet(pp); });
+  fillThumbs(m);
+}
+function renderExport() {
+  const P = S.project, st = P.settings, o = st.pdf;
+  const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(val) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  $('#main').innerHTML = `<div class="pad">
+    <h2>Projekt</h2>
+    <div class="card"><label class="f" style="margin-top:0">Projektname</label><input type="text" data-p="name" value="${esc(P.name)}">
+      <label class="f">Objekt / Adresse</label><input type="text" data-p="object" value="${esc(P.object || '')}">
+      <label class="f">Bearbeiter</label><input type="text" data-p="author" value="${esc(P.author || '')}"></div>
+    <h2>PDF-Plan</h2>
+    <div class="card">
+      <label class="f" style="margin-top:0">Darstellung der Fotos im Plan</label>
+      <div class="seg" id="pdf-mode"><button data-v="bubbles">Blasen + Fotoseiten</button><button data-v="thumbs">Fotos auf dem Plan</button></div>
+      <div class="grid2"><div><label class="f">Format</label>${sel('pdf-fmt', [['auto', 'Automatisch'], ['A4', 'A4'], ['A3', 'A3'], ['A2', 'A2'], ['A1', 'A1'], ['A0', 'A0']], o.fmt)}</div>
+      <div><label class="f">Maßstab</label>${sel('pdf-scale', [['auto', 'Automatisch'], ...[100, 200, 250, 500, 1000, 2000].map(s => [s, '1:' + s])], o.scale)}</div></div>
+      <label class="check"><input type="checkbox" id="pdf-pages" ${o.photoPages ? 'checked' : ''}> Fotoseiten anhängen</label>
+      <div class="row gap"><span class="small">Fotos je Seite</span>${sel('pdf-per', [[2, '2'], [4, '4'], [6, '6']], o.perPage).replace('<select', '<select style="width:90px"')}</div>
+      <label class="check"><input type="checkbox" id="pdf-pps" ${o.pps ? 'checked' : ''}> Passpunkte im Plan zeigen</label>
+      <label class="check"><input type="checkbox" id="pdf-track" ${o.track ? 'checked' : ''}> Laufweg im Plan zeigen</label>
+      <label class="check"><input type="checkbox" id="pdf-ppage" ${o.ppPage ? 'checked' : ''}> Passpunkt-Liste anhängen</label>
+      <p class="small muted" id="pdf-note"></p>
+      <button class="btn primary big full" id="pdf-go">📄 PDF erstellen</button>
+      <div id="pdf-status" class="small muted" style="margin-top:8px"></div><div id="pdf-result"></div>
+    </div>
+    <h2>Daten</h2>
+    <div class="card"><p class="small" style="margin-top:0">Sicherung mit allen Fotos, Sprachnotizen, Passpunkten und Drohnenbildern. Die ZIP-Datei kannst du am PC in derselben App importieren.</p>
+      <div class="row gap wrap"><button class="btn dark" id="zip-out">⇪ Projekt als ZIP sichern</button><button class="btn" id="zip-in">⤓ ZIP importieren</button></div>
+      <div id="zip-result"></div><p class="small muted" id="storage-info"></p></div>
+    <h2>Einstellungen</h2>
+    <div class="card">
+      <b>Passpunkt-Erinnerung</b> <span class="small muted">(0 = aus; es zählt, was zuerst erreicht ist)</span>
+      <div class="grid2"><div><label class="f">nach Minuten</label><input type="number" min="0" data-s="remindMin" value="${st.remindMin}"></div>
+      <div><label class="f">nach Fläche [m²]</label><input type="number" min="0" step="500" data-s="remindArea" value="${st.remindArea}"></div>
+      <div><label class="f">nach Strecke [m]</label><input type="number" min="0" step="50" data-s="remindDist" value="${st.remindDist}"></div>
+      <div><label class="f">Messdauer Passpunkt [s]</label><input type="number" min="10" max="180" data-s="measureSec" value="${st.measureSec}"></div></div>
+      <label class="check"><input type="checkbox" id="set-drift" ${st.drift ? 'checked' : ''}> Zeitliche Driftkorrektur (ab 3 Passpunkten)</label>
+      <label class="f">Fotogröße (längste Seite, Pixel)</label>${sel('set-photo', [[2400, '2400 (klein)'], [3200, '3200'], [4000, '4000 (Standard)'], [5000, '5000 (groß)']], st.photoMax)}
+      <label class="f">Schadensarten (je Zeile „Name;#Farbe“)</label><textarea id="set-cats" rows="7">${esc(st.cats.map(c => c.name + ';' + c.color).join('\n'))}</textarea>
+    </div>
+    <p class="small muted" style="text-align:center">Dachschaden v1 · läuft komplett lokal im Browser</p></div>`;
+  $$('[data-p]').forEach(i => i.oninput = debounce(() => { P[i.dataset.p] = i.value.trim(); saveProject(); renderTop(); }, 400));
+  $$('[data-s]').forEach(i => i.oninput = debounce(() => { const v = parseFloat(i.value); st[i.dataset.s] = isFinite(v) ? Math.max(0, v) : 0; saveProject(); }, 400));
+  $('#set-drift').onchange = e => { st.drift = e.target.checked; saveProject(); computeGeoref(); };
+  $('#set-photo').onchange = e => { st.photoMax = +e.target.value; saveProject(); };
+  $('#set-cats').oninput = debounce(e => {
+    const cats = e.target.value.split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => { const [n, c] = l.split(';').map(x => x.trim()); return { name: n, color: /^#[0-9a-f]{6}$/i.test(c || '') ? c : CATS_DEFAULT[i % CATS_DEFAULT.length][1] }; });
+    if (cats.length) { st.cats = cats; saveProject(); }
+  }, 600);
+  const modeSeg = $('#pdf-mode');
+  const syncMode = () => $$('button', modeSeg).forEach(b => b.classList.toggle('on', b.dataset.v === o.mode));
+  $$('button', modeSeg).forEach(b => b.onclick = () => { o.mode = b.dataset.v; if (o.mode === 'thumbs') { o.photoPages = false; $('#pdf-pages').checked = false; } else { o.photoPages = true; $('#pdf-pages').checked = true; } syncMode(); saveProject(); });
+  syncMode();
+  const bindOpt = (id, key, conv = v => v) => { $(id).onchange = e => { o[key] = e.target.type === 'checkbox' ? e.target.checked : conv(e.target.value); saveProject(); }; };
+  bindOpt('#pdf-fmt', 'fmt'); bindOpt('#pdf-scale', 'scale', v => v === 'auto' ? 'auto' : +v); bindOpt('#pdf-per', 'perPage', v => +v);
+  bindOpt('#pdf-pages', 'photoPages'); bindOpt('#pdf-pps', 'pps'); bindOpt('#pdf-track', 'track'); bindOpt('#pdf-ppage', 'ppPage');
+  $('#pdf-note').innerHTML = !S.mosaic ? 'Ohne Drohnenbild wird der Plan als GPS-Skizze (Norden oben) erstellt.' : !S.georef ? '<span class="warn">Noch nicht eingepasst</span> – nur manuell gesetzte Fotos erscheinen im Plan, Maßstab unbekannt.' : '';
+  $('#pdf-go').onclick = async () => {
+    const b = $('#pdf-go'), stEl = $('#pdf-status'), res = $('#pdf-result');
+    b.disabled = true; res.innerHTML = '';
+    try {
+      const t0 = Date.now();
+      const { blob, info } = await makePDF(o, msg => { stEl.textContent = msg; });
+      const name = safeName(P.name) + '_Schadensplan_' + new Date().toISOString().slice(0, 10) + '.pdf';
+      stEl.textContent = `Fertig in ${fmtNum((Date.now() - t0) / 1000, 1)} s · ${info} · ${fmtNum(blob.size / 1048576, 1)} MB`;
+      showResult(res, blob, name);
+    } catch (e) { console.error(e); stEl.innerHTML = '<span class="bad">Fehler: ' + esc(e.message) + '</span>'; }
+    finally { b.disabled = false; }
+  };
+  $('#zip-out').onclick = async () => {
+    const b = $('#zip-out'); b.disabled = true; const res = $('#zip-result'); res.innerHTML = '<p class="small muted">ZIP wird erstellt …</p>';
+    try { const blob = await exportZip(); showResult(res, blob, safeName(P.name) + '_' + new Date().toISOString().slice(0, 10) + '.zip'); }
+    catch (e) { console.error(e); res.innerHTML = '<p class="bad small">Fehler: ' + esc(e.message) + '</p>'; }
+    finally { b.disabled = false; }
+  };
+  $('#zip-in').onclick = async () => {
+    const f = await pickFiles('.zip,application/zip'); if (!f.length) return;
+    try { toast('Import läuft …', 8000); const pid = await importZip(f[0]); await openProject(pid); toast('Projekt importiert'); }
+    catch (e) { console.error(e); toast('Import fehlgeschlagen: ' + e.message, 5000); }
+  };
+  if (navigator.storage?.estimate) navigator.storage.estimate().then(e => { const el = $('#storage-info'); if (el) el.textContent = `Speicher belegt: ${fmtNum(e.usage / 1048576, 0)} MB${e.quota ? ' von ca. ' + fmtNum(e.quota / 1073741824, 1) + ' GB' : ''}`; });
+}
+function showResult(el, blob, name) {
+  const u = URL.createObjectURL(blob);
+  el.innerHTML = `<div class="result"><b>${esc(name)}</b><div class="row gap wrap" style="margin-top:8px"><button class="btn primary" data-a="save">${isCoarse() ? '↗ Teilen / Sichern' : '⤓ Herunterladen'}</button>${/pdf/.test(blob.type) ? '<button class="btn" data-a="open">Öffnen</button>' : ''}</div></div>`;
+  el.querySelector('[data-a=save]').onclick = () => saveFile(blob, name);
+  const op = el.querySelector('[data-a=open]'); if (op) op.onclick = () => window.open(u, '_blank');
+}
+
+/* ===================== PDF-Erzeugung (ohne externe Bibliothek) ===================== */
+const PT = 72 / 25.4;
+const f2 = v => (Math.round(v * 100) / 100).toString();
+const WIN_EXTRA = { '€': 0x80, '‚': 0x82, '„': 0x84, '…': 0x85, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, '™': 0x99 };
+function winAnsi(str) { const o = []; for (const ch of String(str ?? '')) { const c = ch.codePointAt(0); if (c >= 32 && c < 127) o.push(c); else if (c >= 0xA0 && c <= 0xFF) o.push(c); else if (WIN_EXTRA[ch]) o.push(WIN_EXTRA[ch]); else if (c === 9 || c === 10 || c === 13) o.push(32); else o.push(63); } return o; }
+const HELV_W = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
+function charW(c) { if (c >= 32 && c <= 126) return HELV_W[c - 32]; return { 0xE4: 556, 0xF6: 556, 0xFC: 556, 0xC4: 667, 0xD6: 778, 0xDC: 722, 0xDF: 611, 0xB0: 400, 0xB1: 584, 0xB2: 333, 0xB3: 333, 0xB7: 278, 0x96: 556, 0x97: 1000, 0x84: 333, 0x93: 333, 0x94: 333, 0x85: 1000 }[c] || 556; }
+const textW = (str, size, bold) => winAnsi(str).reduce((s, c) => s + charW(c), 0) * (bold ? 1.06 : 1) * size / 1000 / PT; // mm
+const ascii = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+function jpegSize(b) {
+  let i = 2;
+  while (i < b.length - 9) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xC0 && m <= 0xC3) return { h: (b[i + 5] << 8) | b[i + 6], w: (b[i + 7] << 8) | b[i + 8] };
+    if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7) || m === 0xFF) { i += m === 0xFF ? 1 : 2; continue; }
+    i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+  }
+  return null;
+}
+class PDFDoc {
+  constructor() { this.objs = [null, null, null, null]; this.pages = []; this.nImg = 0; }
+  add(parts) { this.objs.push(parts); return this.objs.length; }
+  addJPEG(bytes, w, h) {
+    if (!w || !h) { const s = jpegSize(bytes); w = s.w; h = s.h; }
+    const num = this.add([`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`, bytes, '\nendstream']);
+    return { num, name: 'Im' + (++this.nImg), w, h };
+  }
+  page(wmm, hmm) { const p = new PDFPage(wmm, hmm); this.pages.push(p); return p; }
+  toBlob() {
+    const kids = [];
+    for (const p of this.pages) {
+      const cb = ascii(p.ops.join('\n'));
+      const cn = this.add([`<< /Length ${cb.length} >>\nstream\n`, cb, '\nendstream']);
+      const xo = Object.values(p.images).map(im => `/${im.name} ${im.num} 0 R`).join(' ');
+      kids.push(this.add([`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f2(p.W)} ${f2(p.H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${xo} >> >> /Contents ${cn} 0 R >>`]));
+    }
+    this.objs[0] = ['<< /Type /Catalog /Pages 2 0 R >>'];
+    this.objs[1] = [`<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`];
+    this.objs[2] = ['<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'];
+    this.objs[3] = ['<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+    const parts = [], offs = []; let off = 0;
+    const push = x => { const b = typeof x === 'string' ? ascii(x) : x; parts.push(b); off += b.length; };
+    push('%PDF-1.4\n'); push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+    this.objs.forEach((o, i) => { offs.push(off); push(`${i + 1} 0 obj\n`); o.forEach(push); push('\nendobj\n'); });
+    const xref = off;
+    let x = `xref\n0 ${this.objs.length + 1}\n0000000000 65535 f \n`; offs.forEach(o => { x += String(o).padStart(10, '0') + ' 00000 n \n'; });
+    push(x); push(`trailer\n<< /Size ${this.objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+}
+class PDFPage {
+  constructor(wmm, hmm) { this.Wmm = wmm; this.Hmm = hmm; this.W = wmm * PT; this.H = hmm * PT; this.ops = []; this.images = {}; }
+  X(x) { return f2(x * PT); } Y(y) { return f2(this.H - y * PT); }
+  col(hex) { const n = parseInt((hex || '#000000').slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(3)).join(' '); }
+  st(o) { const s = []; if (o.fill) s.push(this.col(o.fill) + ' rg'); s.push(this.col(o.stroke || '#000000') + ' RG'); s.push(f2((o.lw ?? 0.3) * PT) + ' w'); s.push(o.dash ? `[${o.dash.map(d => f2(d * PT)).join(' ')}] 0 d` : '[] 0 d'); s.push('1 J 1 j'); return s.join(' '); }
+  paint(o) { return o.fill && o.stroke ? 'B' : o.fill ? 'f' : 'S'; }
+  rect(x, y, w, h, o = {}) { this.ops.push(`q ${this.st(o)} ${this.X(x)} ${this.Y(y + h)} ${f2(w * PT)} ${f2(h * PT)} re ${this.paint(o)} Q`); }
+  line(x1, y1, x2, y2, o = {}) { this.ops.push(`q ${this.st({ ...o, fill: null, stroke: o.stroke || '#000000' })} ${this.X(x1)} ${this.Y(y1)} m ${this.X(x2)} ${this.Y(y2)} l S Q`); }
+  path(pts, o = {}, close = true) { if (pts.length < 2) return; this.ops.push(`q ${this.st(o)} ${pts.map((p, i) => `${this.X(p.x)} ${this.Y(p.y)} ${i ? 'l' : 'm'}`).join(' ')} ${close ? 'h ' : ''}${close ? this.paint(o) : 'S'} Q`); }
+  circle(cx, cy, r, o = {}) {
+    const k = 0.5523 * r, P = (x, y) => `${this.X(x)} ${this.Y(y)}`;
+    this.ops.push(`q ${this.st(o)} ${P(cx + r, cy)} m ${P(cx + r, cy + k)} ${P(cx + k, cy + r)} ${P(cx, cy + r)} c ${P(cx - k, cy + r)} ${P(cx - r, cy + k)} ${P(cx - r, cy)} c ${P(cx - r, cy - k)} ${P(cx - k, cy - r)} ${P(cx, cy - r)} c ${P(cx + k, cy - r)} ${P(cx + r, cy - k)} ${P(cx + r, cy)} c h ${this.paint(o)} Q`);
+  }
+  text(x, y, str, o = {}) {
+    const size = o.size || 9, bold = !!o.bold, s = String(str ?? '');
+    if (!s) return 0;
+    const w = textW(s, size, bold); let tx = x;
+    if (o.align === 'center') tx = x - w / 2; else if (o.align === 'right') tx = x - w;
+    const hex = winAnsi(s).map(b => b.toString(16).padStart(2, '0')).join('');
+    this.ops.push(`q ${this.col(o.color || '#000000')} rg BT /${bold ? 'F2' : 'F1'} ${f2(size)} Tf ${this.X(tx)} ${this.Y(y)} Td <${hex}> Tj ET Q`);
+    return w;
+  }
+  fit(str, wmm, size, bold) { let s = String(str ?? ''); if (textW(s, size, bold) <= wmm) return s; while (s.length > 1 && textW(s + '…', size, bold) > wmm) s = s.slice(0, -1); return s + '…'; }
+  wrap(str, wmm, size, bold) {
+    const out = [];
+    for (const para of String(str ?? '').split(/\n/)) {
+      const words = para.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); let cur = '';
+      for (const w of words) { const t = cur ? cur + ' ' + w : w; if (!cur || textW(t, size, bold) <= wmm) cur = t; else { out.push(cur); cur = w; } }
+      if (cur) out.push(cur);
+    }
+    return out.map(l => this.fit(l, wmm, size, bold));
+  }
+  textBox(x, y, wmm, str, o = {}) {
+    const size = o.size || 9, lh = o.lh || size * 0.42; let lines = this.wrap(str, wmm, size, o.bold);
+    if (o.maxLines && lines.length > o.maxLines) { lines = lines.slice(0, o.maxLines); lines[lines.length - 1] = this.fit(lines[lines.length - 1] + ' …', wmm, size, o.bold); }
+    lines.forEach((l, i) => this.text(x, y + i * lh, l, o)); return lines.length * lh;
+  }
+  image(im, x, y, w, h) { this.images[im.name] = im; this.ops.push(`q ${f2(w * PT)} 0 0 ${f2(h * PT)} ${this.X(x)} ${this.Y(y + h)} cm /${im.name} Do Q`); }
+  clip(x, y, w, h) { this.ops.push(`q ${this.X(x)} ${this.Y(y + h)} ${f2(w * PT)} ${f2(h * PT)} re W n`); }
+  unclip() { this.ops.push('Q'); }
+}
+const blobBytes = async b => new Uint8Array(await b.arrayBuffer());
+const canvasJPEG = (cv, q = 0.85) => new Promise(r => cv.toBlob(async b => r(await blobBytes(b)), 'image/jpeg', q));
+async function jpegScaled(blobId, maxPx, q = 0.8) {
+  const b = await DB.getBlob(blobId); if (!b) return null;
+  const bytes = await blobBytes(b), s = jpegSize(bytes);
+  if (s && Math.max(s.w, s.h) <= maxPx) return { bytes, w: s.w, h: s.h };
+  const img = await loadImg(b), k = maxPx / Math.max(img.width, img.height), w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const out = await blobBytes(await canvasBlob(img, w, h, q)); if (img.close) img.close();
+  return { bytes: out, w, h };
+}
+/* ---------- Layout ---------- */
+const FORMATS = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189] };
+const FMT_ORDER = ['A4', 'A3', 'A2', 'A1', 'A0'];
+const SCALES = [100, 200, 250, 500, 1000, 2000, 5000];
+function layoutFor(fmt, land) {
+  const [a, b] = FORMATS[fmt], W = land ? b : a, H = land ? a : b, m = 10, th = 32;
+  return { fmt, land, W, H, map: { x: m, y: m, w: W - 2 * m, h: H - 2 * m - th - 3 }, title: { x: m, y: H - m - th, w: W - 2 * m, h: th } };
+}
+function chooseLayout(wm, hm, fmtOpt, scaleOpt) {
+  const fmts = fmtOpt === 'auto' ? FMT_ORDER : [fmtOpt], scs = scaleOpt === 'auto' ? SCALES : [+scaleOpt];
+  const fits = (L, sc) => wm * 1000 / sc <= L.map.w && hm * 1000 / sc <= L.map.h;
+  const best = (F, maxSc) => {
+    let r = null;
+    for (const land of (wm >= hm ? [true, false] : [false, true])) { const L = layoutFor(F, land); for (const sc of scs) if (sc <= maxSc && fits(L, sc)) { if (!r || sc < r.scale) r = { ...L, scale: sc }; break; } }
+    return r;
+  };
+  if (fmtOpt !== 'auto') { const r = best(fmtOpt, Infinity); if (r) return r; const L = layoutFor(fmtOpt, wm >= hm); return { ...L, scale: scs[scs.length - 1] }; }
+  for (const [maxF, maxSc] of [['A1', 250], ['A0', 500], ['A0', Infinity]]) {
+    for (const F of FMT_ORDER.slice(0, FMT_ORDER.indexOf(maxF) + 1)) { const r = best(F, maxSc); if (r) return r; }
+  }
+  return { ...layoutFor('A0', wm >= hm), scale: 5000 };
+}
+function sketchBounds() {
+  const pts = [];
+  S.track.pts.forEach(p => pts.push(sk(p))); S.photos.forEach(p => pts.push(sk(p.gps))); S.pps.forEach(p => pts.push(sk(p.gps)));
+  const b = bbox(pts); return b ? padB(b, 8) : null;
+}
+function scaleBarLen(scale) { const c = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]; let r = c[0]; for (const L of c) if (L * 1000 / scale <= 50) r = L; return r; }
+/* ---------- Hauptfunktion ---------- */
+async function makePDF(o, prog = () => { }) {
+  const P = S.project, doc = new PDFDoc();
+  const anyManual = S.photos.some(p => p.manualPos);
+  const hasGps = S.photos.some(p => p.gps) || S.track.pts.length > 1 || S.pps.length;
+  const space = S.mosaic && (S.georef || anyManual) ? 'plan' : hasGps && S.project.origin ? 'sketch' : S.mosaic ? 'plan' : null;
+  if (!space) throw new Error('Noch keine Daten für einen Plan (keine GPS-Daten, kein Drohnenbild).');
+  let B, mpu = null;
+  if (space === 'plan') {
+    const m = S.mosaic; B = { minx: m.minx, miny: m.miny, maxx: m.maxx, maxy: m.maxy };
+    if (S.georef) mpu = 1 / S.georef.s;
+    /* auf den Bereich mit Inhalten (Fotos, Passpunkte, Laufweg) zuschneiden, Rand 12 m bzw. 8 % */
+    const pts = [...S.photos.map(p => photoPos(p, 'plan')), ...S.photos.map(p => p.target), ...S.pps.map(p => p.planPos)];
+    if (o.track && S.georef) S.track.pts.forEach(p => pts.push(gpsToPlan(p, p.t)));
+    const cb = bbox(pts.filter(Boolean));
+    if (cb) { const mg = mpu ? 12 / mpu : 0.08 * Math.max(cb.maxx - cb.minx, cb.maxy - cb.miny, 1); const pb = padB(cb, mg); B = padB(B, mg); B = { minx: Math.max(B.minx, pb.minx), miny: Math.max(B.miny, pb.miny), maxx: Math.min(B.maxx, pb.maxx), maxy: Math.min(B.maxy, pb.maxy) }; if (!(B.maxx > B.minx && B.maxy > B.miny)) B = pb; }
+  }
+  else { B = sketchBounds(); mpu = 1; }
+  const wW = B.maxx - B.minx, wH = B.maxy - B.miny;
+  let L;
+  if (mpu) { L = chooseLayout(wW * mpu, wH * mpu, o.fmt, o.scale); L.k = 1000 / L.scale * mpu; }
+  else { const fmt = o.fmt === 'auto' ? 'A3' : o.fmt; L = layoutFor(fmt, wW >= wH); L.scale = null; L.k = Math.min(L.map.w / wW, L.map.h / wH); }
+  const cx = (B.minx + B.maxx) / 2, cy = (B.miny + B.maxy) / 2, M = L.map;
+  const toP = q => q && { x: M.x + M.w / 2 + (q.x - cx) * L.k, y: M.y + M.h / 2 + (q.y - cy) * L.k };
+  const pg = doc.page(L.W, L.H);
+  /* Hintergrund */
+  if (space === 'plan') {
+    prog('Plan wird gerendert …');
+    const m = S.mosaic, wx0 = cx - M.w / 2 / L.k, wy0 = cy - M.h / 2 / L.k, ww = M.w / L.k;
+    let ppmm = clamp(m.f / L.k, 3, 200 / 25.4);
+    const maxSide = isCoarse() ? 4096 : 9000, maxArea = isCoarse() ? 16e6 : 50e6;
+    ppmm = Math.min(ppmm, maxSide / M.w, maxSide / M.h, Math.sqrt(maxArea / (M.w * M.h)));
+    const cv = document.createElement('canvas'); cv.width = Math.round(M.w * ppmm); cv.height = Math.round(M.h * ppmm);
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const sc = cv.width / (ww * m.f); ctx.imageSmoothingQuality = 'high';
+    ctx.setTransform(sc, 0, 0, sc, -(wx0 - m.minx) * m.f * sc, -(wy0 - m.miny) * m.f * sc); ctx.drawImage(m.canvas, 0, 0);
+    const bytes = await canvasJPEG(cv, 0.85); cv.width = cv.height = 0;
+    pg.image(doc.addJPEG(bytes), M.x, M.y, M.w, M.h);
+  } else {
+    pg.rect(M.x, M.y, M.w, M.h, { fill: '#ffffff', stroke: '#ffffff' });
+    const stepM = [1, 2, 5, 10, 20, 50, 100].find(s => s * L.k >= 8) || 100;
+    pg.clip(M.x, M.y, M.w, M.h);
+    const a = { x: cx - M.w / 2 / L.k, y: cy - M.h / 2 / L.k }, b = { x: cx + M.w / 2 / L.k, y: cy + M.h / 2 / L.k };
+    for (let x = Math.ceil(a.x / stepM) * stepM; x <= b.x; x += stepM) { const X = toP({ x, y: 0 }).x; pg.line(X, M.y, X, M.y + M.h, { stroke: '#dde3ea', lw: 0.15 }); }
+    for (let y = Math.ceil(a.y / stepM) * stepM; y <= b.y; y += stepM) { const Y = toP({ x: 0, y }).y; pg.line(M.x, Y, M.x + M.w, Y, { stroke: '#dde3ea', lw: 0.15 }); }
+    pg.unclip();
+  }
+  pg.clip(M.x, M.y, M.w, M.h);
+  /* Laufweg */
+  if (o.track && S.track.pts.length > 1 && (space === 'sketch' || S.georef)) {
+    const pts = S.track.pts.map(p => toP(space === 'plan' ? gpsToPlan(p, p.t) : sk(p))).filter(Boolean);
+    pg.path(pts, { stroke: '#1d4ed8', lw: 0.25, dash: [1.2, 0.9] }, false);
+  }
+  /* Passpunkte */
+  if (o.pps) for (const pp of S.pps) {
+    const q = toP(space === 'plan' ? pp.planPos : sk(pp.gps)); if (!q) continue;
+    pg.path([{ x: q.x, y: q.y - 2.3 }, { x: q.x + 2, y: q.y + 1.2 }, { x: q.x - 2, y: q.y + 1.2 }], { fill: '#1d4ed8', stroke: '#ffffff', lw: 0.3 });
+    pg.text(q.x + 2.4, q.y - 1.0, 'P' + pp.n, { size: 6.5, bold: true, color: '#1d4ed8' });
+  }
+  /* Fotos */
+  const items = [];
+  for (const ph of S.photos) {
+    const q0 = photoPos(ph, space); if (!q0) continue;
+    items.push({ ph, p: toP(q0), ang: photoDir(ph, space, q0), tgt: space === 'plan' && ph.target ? toP(ph.target) : null });
+  }
+  for (const it of items) {
+    if (it.tgt) {
+      pg.line(it.p.x, it.p.y, it.tgt.x, it.tgt.y, { stroke: '#111111', lw: 0.3, dash: [1, 0.7] });
+      const t = it.tgt, c = catColor(it.ph.cat);
+      pg.line(t.x - 1.3, t.y - 1.3, t.x + 1.3, t.y + 1.3, { stroke: c, lw: 0.55 }); pg.line(t.x + 1.3, t.y - 1.3, t.x - 1.3, t.y + 1.3, { stroke: c, lw: 0.55 });
+    } else if (it.ang != null) {
+      const ux = Math.cos(it.ang), uy = Math.sin(it.ang), a = { x: it.p.x + ux * 2.9, y: it.p.y + uy * 2.9 }, b = { x: it.p.x + ux * 7.5, y: it.p.y + uy * 7.5 };
+      pg.line(a.x, a.y, b.x, b.y, { stroke: '#111111', lw: 0.45 });
+      pg.path([{ x: b.x + ux * 1.7, y: b.y + uy * 1.7 }, { x: b.x - uy * 1.0, y: b.y + ux * 1.0 }, { x: b.x + uy * 1.0, y: b.y - ux * 1.0 }], { fill: '#111111', stroke: '#111111', lw: 0.1 });
+    }
+  }
+  if (o.mode === 'thumbs') {
+    prog('Fotos werden im Plan platziert …');
+    const occ = items.map(it => ({ x: it.p.x - 3, y: it.p.y - 3, w: 6, h: 6 }));
+    const ov = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    const tw = L.W >= 590 ? 34 : 28;
+    for (const it of items) {
+      const im = await jpegScaled('th:' + it.ph.id, 480); if (!im) continue;
+      let w = tw, h = tw * im.h / im.w; if (h > tw) { h = tw; w = tw * im.w / im.h; }
+      let best = null;
+      for (const r of [14, 22, 32, 45, 60]) for (let k = 0; k < 8; k++) {
+        const a = (k * 45 + (r > 20 ? 22.5 : 0)) * DEG, bx = it.p.x + Math.cos(a) * r - w / 2, by = it.p.y + Math.sin(a) * r - h / 2;
+        const box = { x: bx, y: by, w, h };
+        if (bx < M.x + 1 || by < M.y + 1 || bx + w > M.x + M.w - 1 || by + h > M.y + M.h - 1) continue;
+        const cost = occ.reduce((s, o2) => s + ov(box, o2), 0) + r * 0.01;
+        if (!best || cost < best.cost) best = { box, cost };
+        if (cost < 1) break;
+      }
+      if (!best) continue;
+      const bx = best.box; occ.push({ x: bx.x - 1, y: bx.y - 1, w: bx.w + 2, h: bx.h + 2 });
+      const lx = clamp(it.p.x, bx.x, bx.x + bx.w), ly = clamp(it.p.y, bx.y, bx.y + bx.h);
+      pg.line(it.p.x, it.p.y, lx, ly, { stroke: '#111111', lw: 0.25 });
+      pg.rect(bx.x - 0.6, bx.y - 0.6, bx.w + 1.2, bx.h + 1.2, { fill: '#ffffff', stroke: catColor(it.ph.cat), lw: 0.5 });
+      pg.image(doc.addJPEG(im.bytes, im.w, im.h), bx.x, bx.y, bx.w, bx.h);
+      const lab = String(it.ph.n), lw2 = textW(lab, 6.5, true) + 2;
+      pg.rect(bx.x - 0.6, bx.y - 0.6, lw2, 3.6, { fill: catColor(it.ph.cat), stroke: catColor(it.ph.cat), lw: 0.1 });
+      pg.text(bx.x - 0.6 + lw2 / 2, bx.y + 2.2, lab, { size: 6.5, bold: true, color: '#ffffff', align: 'center' });
+    }
+  }
+  for (const it of items) {
+    pg.circle(it.p.x, it.p.y, 2.6, { fill: catColor(it.ph.cat), stroke: '#ffffff', lw: 0.35 });
+    const t = String(it.ph.n), sz = t.length > 2 ? 5.3 : 7;
+    pg.text(it.p.x, it.p.y + sz * 0.125 + 0.05, t, { size: sz, bold: true, color: '#ffffff', align: 'center' });
+  }
+  /* Legende */
+  const used = [...new Set(items.map(i => i.ph.cat))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1));
+  if (used.length) {
+    const rows = used.map(c => c || 'ohne Schadensart'); if (o.pps && S.pps.length) rows.push('Passpunkt');
+    const lw = Math.max(...rows.map(r => textW(r, 7, false))) + 10, lh = rows.length * 4.2 + 5;
+    pg.rect(M.x + 3, M.y + 3, lw, lh, { fill: '#ffffff', stroke: '#888888', lw: 0.2 });
+    pg.text(M.x + 5, M.y + 6.6, 'Legende', { size: 6.5, bold: true });
+    rows.forEach((r, i) => {
+      const y = M.y + 10 + i * 4.2;
+      if (r === 'Passpunkt' && i === rows.length - 1 && o.pps && S.pps.length) pg.path([{ x: M.x + 7, y: y - 1.9 }, { x: M.x + 8.7, y: y + 1 }, { x: M.x + 5.3, y: y + 1 }], { fill: '#1d4ed8', stroke: '#1d4ed8', lw: 0.1 });
+      else pg.circle(M.x + 7, y, 1.5, { fill: catColor(used[i]), stroke: '#ffffff', lw: 0.2 });
+      pg.text(M.x + 10, y + 1, r, { size: 7 });
+    });
+  }
+  pg.unclip();
+  pg.rect(M.x, M.y, M.w, M.h, { stroke: '#333333', lw: 0.35 });
+  /* Schriftfeld */
+  const T = L.title, c1 = T.w * 0.42, c2 = T.w * 0.33;
+  pg.rect(T.x, T.y, T.w, T.h, { stroke: '#333333', lw: 0.35, fill: '#ffffff' });
+  pg.line(T.x + c1, T.y, T.x + c1, T.y + T.h, { stroke: '#333333', lw: 0.25 }); pg.line(T.x + c1 + c2, T.y, T.x + c1 + c2, T.y + T.h, { stroke: '#333333', lw: 0.25 });
+  pg.text(T.x + 3, T.y + 5, 'SCHADENSVERORTUNG FLACHDACH', { size: 6.5, bold: true, color: '#666666' });
+  pg.text(T.x + 3, T.y + 12.5, pg.fit(P.name, c1 - 6, 13, true), { size: 13, bold: true });
+  pg.text(T.x + 3, T.y + 18.5, pg.fit(P.object || '', c1 - 6, 8.5), { size: 8.5 });
+  pg.text(T.x + 3, T.y + 24, pg.fit('Bearbeiter: ' + (P.author || '–'), c1 - 6, 8), { size: 8 });
+  pg.text(T.x + 3, T.y + 29, 'Erstellt: ' + fmtDT(Date.now()), { size: 7, color: '#555555' });
+  const ts = [...S.photos.map(p => p.t), ...S.pps.map(p => p.t)].sort((a, b) => a - b);
+  const x2 = T.x + c1 + 3, cw2 = c2 - 6;
+  const posTxt = space === 'sketch' ? 'GPS-Skizze (nicht eingepasst), Norden oben' : S.georef ? `Eingepasst über ${S.georef.n} Passpunkte${S.georef.n > 2 ? ', RMS ' + fmtNum(S.georef.rms, 2) + ' m' : ''}${S.georef.drift ? ', Driftkorr.' : ''}` : 'Nur manuell gesetzte Positionen';
+  const lines2 = [
+    ts.length ? 'Begehung: ' + fmtDate(ts[0]) + ' ' + fmtTime(ts[0]) + '–' + (fmtDate(ts[ts.length - 1]) !== fmtDate(ts[0]) ? fmtDate(ts[ts.length - 1]) + ' ' : '') + fmtTime(ts[ts.length - 1]) : 'Begehung: –',
+    `Fotos: ${S.photos.length} (im Plan: ${items.length}) · Passpunkte: ${S.pps.length}`,
+    posTxt,
+    space !== 'sketch' && S.georef ? 'Lagegenauigkeit GPS-Fotos ca. ±1–3 m' : space === 'sketch' ? 'Lagegenauigkeit ca. ±3–8 m' : ''];
+  lines2.filter(Boolean).forEach((l, i) => pg.text(x2, T.y + 6.5 + i * 5.6, pg.fit(l, cw2, 7.8), { size: 7.8 }));
+  const x3 = T.x + c1 + c2 + 3;
+  pg.text(x3, T.y + 9, L.scale ? 'M 1:' + L.scale : 'unmaßstäblich', { size: 12, bold: true });
+  pg.text(x3, T.y + 14, L.fmt + (L.land ? ' quer' : ' hoch'), { size: 7.5, color: '#555555' });
+  if (L.scale) {
+    const Lm = scaleBarLen(L.scale), len = Lm * 1000 / L.scale, y = T.y + 21;
+    for (let i = 0; i < 4; i++) pg.rect(x3 + i * len / 4, y, len / 4, 1.6, { fill: i % 2 ? '#ffffff' : '#111111', stroke: '#111111', lw: 0.2 });
+    pg.text(x3, y + 5.3, '0', { size: 6, align: 'center' }); pg.text(x3 + len / 2, y + 5.3, fmtNum(Lm / 2, Lm % 2 ? 1 : 0), { size: 6, align: 'center' }); pg.text(x3 + len, y + 5.3, fmtNum(Lm) + ' m', { size: 6, align: 'center' });
+  }
+  const nv = northVec(space);
+  if (nv) {
+    const c = { x: T.x + T.w - 11, y: T.y + T.h / 2 + 1 }, u = nv, v2 = { x: -u.y, y: u.x };
+    pg.path([{ x: c.x + u.x * 7, y: c.y + u.y * 7 }, { x: c.x - u.x * 4.5 + v2.x * 3, y: c.y - u.y * 4.5 + v2.y * 3 }, { x: c.x - u.x * 1.8, y: c.y - u.y * 1.8 }], { fill: '#111111', stroke: '#111111', lw: 0.2 });
+    pg.path([{ x: c.x + u.x * 7, y: c.y + u.y * 7 }, { x: c.x - u.x * 4.5 - v2.x * 3, y: c.y - u.y * 4.5 - v2.y * 3 }, { x: c.x - u.x * 1.8, y: c.y - u.y * 1.8 }], { fill: '#ffffff', stroke: '#111111', lw: 0.2 });
+    pg.text(c.x + u.x * 10.5, c.y + u.y * 10.5 + 1.2, 'N', { size: 8, bold: true, align: 'center' });
+  }
+  /* Fotoseiten */
+  if (o.photoPages && S.photos.length) {
+    const per = +o.perPage || 2, cols = per === 2 ? 1 : 2, rows = per / cols;
+    const W = 210, H = 297, mx = 14, top = 21, bot = 14, gap = 6;
+    const gw = (W - 2 * mx - (cols - 1) * gap) / cols, gh = (H - top - bot - (rows - 1) * gap) / rows;
+    const capH = per === 6 ? 22 : 27, maxPx = per === 2 ? 1800 : per === 4 ? 1300 : 1000;
+    const phs = [...S.photos].sort((a, b) => a.n - b.n);
+    for (let i = 0; i < phs.length; i += per) {
+      const p2 = doc.page(W, H);
+      for (let j = 0; j < per && i + j < phs.length; j++) {
+        const ph = phs[i + j], col = j % cols, row = Math.floor(j / cols), x = mx + col * (gw + gap), y = top + row * (gh + gap), ih = gh - capH;
+        prog(`Fotoseiten: Foto ${ph.n} von ${phs.length} …`);
+        const im = await jpegScaled('img:' + ph.id, maxPx, 0.8);
+        p2.rect(x, y, gw, ih, { fill: '#f1f3f5', stroke: '#f1f3f5', lw: 0.1 });
+        if (im) { const k = Math.min(gw / im.w, ih / im.h), dw = im.w * k, dh = im.h * k; p2.image(doc.addJPEG(im.bytes, im.w, im.h), x + (gw - dw) / 2, y + (ih - dh) / 2, dw, dh); }
+        let yy = y + ih + 5;
+        p2.circle(x + 2.2, yy - 1.3, 2.2, { fill: catColor(ph.cat), stroke: '#ffffff', lw: 0.2 });
+        p2.text(x + 2.2, yy - 0.45, String(ph.n), { size: ph.n > 99 ? 4.6 : 6, bold: true, color: '#ffffff', align: 'center' });
+        p2.text(x + 6, yy, p2.fit('Foto ' + ph.n + (ph.cat ? ' – ' + ph.cat : ''), gw - 6, 9.5, true), { size: 9.5, bold: true });
+        yy += 4.4;
+        const pos = ph.manualPos ? 'Position manuell gesetzt' : ph.gps ? (S.georef ? 'eingepasst' : 'GPS') + ' ±' + fmtNum(ph.gps.acc, 0) + ' m' : 'ohne GPS';
+        p2.text(x, yy, p2.fit(fmtDT(ph.t) + ' · ' + pos + (ph.heading != null && !ph.target ? ' · Blick ' + ph.heading + '° ' + dirName(ph.heading) : '') + (ph.target ? ' · Schadensstelle markiert' : ''), gw, 7.5), { size: 7.5, color: '#444444' });
+        yy += 4.2;
+        const note = (ph.note || '') + (ph.audio?.length ? (ph.note ? ' ' : '') + '(Sprachnotiz vorhanden)' : '');
+        if (note) p2.textBox(x, yy, gw, note, { size: 8.5, maxLines: per === 6 ? 2 : 3 });
+      }
+    }
+  }
+  /* Passpunkt-Liste */
+  if (o.ppPage && S.pps.length) {
+    const p3 = doc.page(210, 297); let y = 26;
+    p3.text(14, y, 'Passpunkte', { size: 14, bold: true }); y += 7;
+    p3.textBox(14, y, 182, S.georef ? `Einpassung (Helmert-Transformation: Verschiebung, Drehung, Maßstab) über ${S.georef.n} Passpunkte${S.georef.n > 2 ? `, mittlere Restklaffung (RMS) ${fmtNum(S.georef.rms, 2)} m` : ' (ohne Überbestimmung, keine Kontrolle)'}${S.georef.drift ? '. Zeitliche Driftkorrektur: die Restklaffungen werden zwischen den Passpunkten linear über die Zeit verteilt.' : '.'}` : 'Noch keine Einpassung (mindestens 2 im Plan zugeordnete Passpunkte nötig).', { size: 8.5 });
+    y += 13;
+    const cols = [[14, 'Pkt'], [28, 'Zeit'], [44, 'Beschreibung'], [130, 'GPS-Mittel'], [168, 'Restklaffung']];
+    cols.forEach(([x, t]) => p3.text(x, y, t, { size: 8, bold: true })); y += 2; p3.line(14, y, 196, y, { lw: 0.3 }); y += 5;
+    for (const pp of S.pps) {
+      if (y > 280) break;
+      const r = S.georef?.res.find(x => x.id === pp.id);
+      p3.text(14, y, 'P' + pp.n, { size: 8.5, bold: true }); p3.text(28, y, fmtTime(pp.t), { size: 8.5 });
+      const hgt = p3.textBox(44, y, 82, (pp.note || '–') + (pp.audio?.length ? ' (Sprachnotiz)' : ''), { size: 8.5, maxLines: 3 });
+      p3.text(130, y, `±${fmtNum(pp.gps.acc, 1)} m, ${pp.gps.nfix} Mess.`, { size: 8.5 });
+      p3.text(168, y, pp.active === false ? 'deaktiviert' : !pp.planPos ? 'nicht zugeordnet' : r && S.georef.n > 2 ? fmtNum(r.m, 2) + ' m' : 'zugeordnet', { size: 8.5 });
+      y += Math.max(5.5, hgt + 2); p3.line(14, y - 3.4, 196, y - 3.4, { stroke: '#dddddd', lw: 0.15 });
+    }
+  }
+  /* Kopf-/Fußzeilen */
+  const N = doc.pages.length;
+  doc.pages.forEach((p, i) => {
+    if (i > 0) { p.text(14, 12, p.fit(P.name, 120, 9, true), { size: 9, bold: true }); p.text(196, 12, i === N - 1 && o.ppPage && S.pps.length ? 'Passpunkte' : 'Fotodokumentation', { size: 9, align: 'right', color: '#555555' }); p.line(14, 14, 196, 14, { lw: 0.2 }); }
+    p.text(p.Wmm - 12, p.Hmm - 4.5, `Seite ${i + 1} / ${N}`, { size: 6.5, align: 'right', color: '#777777' });
+  });
+  prog('PDF wird zusammengesetzt …');
+  return { blob: doc.toBlob(), info: `${L.fmt}${L.scale ? ' · 1:' + L.scale : ''} · ${N} Seiten` };
+}
+
+/* ===================== ZIP-Sicherung (unkomprimiert) ===================== */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function dosDT(d) { return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date: ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() }; }
+async function zipBlobs(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0; const dt = dosDT(new Date());
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()), crc = crc32(data), nm = enc.encode(f.name), n = data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, dt.time, true); lh.setUint16(12, dt.date, true); lh.setUint32(14, crc, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true);
+    lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, nm, f.blob);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, dt.time, true); ch.setUint16(14, dt.date, true); ch.setUint32(16, crc, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true);
+    ch.setUint16(28, nm.length, true); ch.setUint32(38, 0, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, nm);
+    off += 30 + nm.length + n;
+  }
+  const cdSize = central.reduce((s, b) => s + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+}
+async function unzip(blob) {
+  const tl = Math.min(blob.size, 65557), tail = new DataView(await blob.slice(blob.size - tl).arrayBuffer());
+  let e = -1; for (let i = tl - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('keine gültige ZIP-Datei');
+  const n = tail.getUint16(e + 10, true), cdSize = tail.getUint32(e + 12, true), cdOff = tail.getUint32(e + 16, true);
+  const cd = new DataView(await blob.slice(cdOff, cdOff + cdSize).arrayBuffer()), dec = new TextDecoder(), out = new Map(); let p = 0;
+  for (let i = 0; i < n; i++) {
+    if (cd.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP-Verzeichnis beschädigt');
+    const method = cd.getUint16(p + 10, true), size = cd.getUint32(p + 20, true), nl = cd.getUint16(p + 28, true), xl = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true), lho = cd.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(cd.buffer, p + 46, nl));
+    const lh = new DataView(await blob.slice(lho, lho + 30).arrayBuffer()), start = lho + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+    if (method !== 0) throw new Error('komprimierte ZIP-Dateien werden nicht unterstützt – bitte die unveränderte Export-Datei der App verwenden');
+    out.set(name, blob.slice(start, start + size));
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+const MIME_BY_EXT = { jpg: 'image/jpeg', m4a: 'audio/mp4', webm: 'audio/webm', ogg: 'audio/ogg', json: 'application/json' };
+async function exportZip() {
+  const files = [], blobs = {};
+  const add = async (id, name) => { const b = await DB.getBlob(id); if (b) { files.push({ name, blob: b }); blobs[id] = name; } };
+  for (const ph of S.photos) {
+    const nn = 'F' + pad(ph.n, 3) + (ph.cat ? '_' + safeName(ph.cat) : '');
+    await add('img:' + ph.id, `fotos/${nn}.jpg`); await add('th:' + ph.id, `intern/vorschau/${ph.id}.jpg`);
+    for (const [i, a] of (ph.audio || []).entries()) await add('au:' + a.id, `sprachnotizen/F${pad(ph.n, 3)}_${i + 1}.${audioExt(a.mime)}`);
+  }
+  for (const pp of S.pps) {
+    const nn = 'P' + pad(pp.n, 2);
+    await add('pp:' + pp.id, `passpunkte/${nn}.jpg`); await add('ppth:' + pp.id, `intern/vorschau/${pp.id}.jpg`);
+    for (const [i, a] of (pp.audio || []).entries()) await add('au:' + a.id, `sprachnotizen/${nn}_${i + 1}.${audioExt(a.mime)}`);
+  }
+  for (const d of S.drones) { await add('dr:' + d.id, `drohne/${pad(d.order + 1, 2)}_${d.id}.jpg`); await add('drth:' + d.id, `intern/vorschau/${d.id}.jpg`); }
+  const man = { format: 'dachschaden-v1', exported: Date.now(), project: S.project, photos: S.photos, pps: S.pps, drones: S.drones, track: S.track, blobs };
+  files.unshift({ name: 'projekt.json', blob: new Blob([JSON.stringify(man)], { type: 'application/json' }) });
+  return zipBlobs(files);
+}
+async function importZip(file) {
+  const z = await unzip(file), mj = z.get('projekt.json');
+  if (!mj) throw new Error('projekt.json fehlt – keine Sicherung dieser App');
+  const man = JSON.parse(await mj.text());
+  if (man.format !== 'dachschaden-v1') throw new Error('unbekanntes Format');
+  const map = new Map(), nid = o => { if (!map.has(o)) map.set(o, uid()); return map.get(o); };
+  const mapBlob = bid => { const i = bid.indexOf(':'); return bid.slice(0, i + 1) + nid(bid.slice(i + 1)); };
+  const existing = (await DB.all('projects')).map(p => p.name);
+  const pid = nid(man.project.id);
+  const proj = { ...man.project, id: pid, name: existing.includes(man.project.name) ? man.project.name + ' (Import)' : man.project.name };
+  for (const [bid, path] of Object.entries(man.blobs || {})) {
+    const b = z.get(path); if (!b) continue;
+    const ext = path.split('.').pop().toLowerCase();
+    await DB.putBlob(mapBlob(bid), new Blob([await b.arrayBuffer()], { type: MIME_BY_EXT[ext] || 'application/octet-stream' }));
+  }
+  for (const ph of man.photos || []) await DB.put('photos', { ...ph, id: nid(ph.id), pid, audio: (ph.audio || []).map(a => ({ ...a, id: nid(a.id) })) });
+  for (const pp of man.pps || []) await DB.put('pps', { ...pp, id: nid(pp.id), pid, audio: (pp.audio || []).map(a => ({ ...a, id: nid(a.id) })) });
+  for (const d of man.drones || []) await DB.put('drones', { ...d, id: nid(d.id), pid });
+  await DB.put('tracks', { ...(man.track || { pts: [] }), id: pid });
+  await DB.put('projects', proj);
+  return pid;
+}
+
+/* ===================== Start / Navigation ===================== */
+const VIEWS = { projects: renderProjects, walk: renderWalk, plan: () => Plan.render(), list: renderList, export: renderExport };
+function go(v) {
+  if (!S.project && v !== 'projects') v = 'projects';
+  S.view = v; renderTop(); VIEWS[v]();
+  $('#main').scrollTop = 0;
+}
+function makeIcon() {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 180; const x = c.getContext('2d');
+    x.fillStyle = '#13233f'; x.fillRect(0, 0, 180, 180);
+    x.fillStyle = '#ea580c'; x.fillRect(22, 104, 136, 22);
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(90, 66, 30, Math.PI, 0); x.lineTo(90, 116); x.closePath(); x.fill();
+    x.fillStyle = '#13233f'; x.beginPath(); x.arc(90, 66, 12, 0, 7); x.fill();
+    $('#touch-icon').href = c.toDataURL('image/png');
+  } catch (e) { }
+}
+async function init() {
+  makeIcon();
+  try { await DB.open(); } catch (e) { $('#main').innerHTML = '<div class="pad"><p class="bad">Speicher (IndexedDB) nicht verfügbar. Privater Modus? ' + esc(e.message) + '</p></div>'; return; }
+  try { navigator.storage?.persist?.(); } catch (e) { }
+  $$('#tabbar button').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#tb-projects').onclick = () => go('projects');
+  $('#cam-input').onchange = e => { const f = e.target.files[0], cb = Cam.cb; Cam.cb = null; if (f && cb) cb(f); };
+  Sensors.on(f => {
+    if (f && S.project) ensureOrigin(f);
+    Walk.onFix(f);
+    if (S.view === 'walk') updateWalkStatus();
+    else if (S.view === 'plan' && Plan.viewer && Walk.active) Plan.viewer.render();
+  });
+  window.addEventListener('resize', debounce(() => { if (S.view === 'plan' && Plan.viewer) Plan.viewer.resize(); }, 150));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Walk.active) Sensors.keepAwake(true); });
+  if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => caches.open('dachschaden-v1').then(c => c.add(location.pathname)).catch(() => { })).catch(() => { });
+  }
+  let last = null; try { last = localStorage.getItem('ds-last'); } catch (e) { }
+  if (last && await loadProject(last)) go('walk'); else go('projects');
+}
+init();
+
+</script>
+</body>
+</html>
